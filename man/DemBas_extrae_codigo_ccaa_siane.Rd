@@ -2,7 +2,7 @@
 % Please edit documentation in R/demografia.R
 \name{DemBas_extrae_codigo_ccaa}
 \alias{DemBas_extrae_codigo_ccaa}
-\title{Extrae el código numérico de comunidad autónoma del nombre}
+\title{Extrae el código de CCAA del nombre y lo convierte a formato SIANE (+60) si se pide}
 \usage{
 DemBas_extrae_codigo_ccaa(vCCAA, ConvierteCodSIANE = TRUE)
 }
