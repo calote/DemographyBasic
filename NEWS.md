@@ -14,6 +14,13 @@
   reales de INE e IECA sin cargar pxR.
 * Se añade la nota de licencia junto al código derivado de pxR en
   `R/pxR2.R` (pxR es GPL-3): consérvala al redistribuir el paquete.
+* `R CMD check` limpio de WARNINGs en CI: los caracteres no-ASCII de las
+  cadenas de código (etiquetas «Población», «continúa», el ✓ del mensaje
+  de arranque) pasan a escapes `\uXXXX`; se declaran los `importFrom`
+  que faltaban (dplyr/ggplot2/knitr/kableExtra/stringr/forcats/tibble/
+  utils/legendry), se registran las variables de evaluación no estándar
+  con `globalVariables()`, `ggh4x` y `glue` salen de `Imports:` (sin uso)
+  y `_pkgdown.yml` entra en `.Rbuildignore`.
 
 # DemographyBasic 0.1.14 (2026-12-20)
 

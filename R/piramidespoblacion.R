@@ -184,12 +184,12 @@ DemBas_piramide_ggplot2 <- function(datosPiramide,
 
   if (porcentajes) {
     pyramidGH <- pyramidGH +
-      labs(y = "Porcentajes Población",
+      labs(y = "Porcentajes Poblaci\u00f3n",
            x = "Edades")
 
   } else {
     pyramidGH <- pyramidGH +
-      labs(y = "Población",
+      labs(y = "Poblaci\u00f3n",
            x = "Edades")
   }
 
@@ -459,12 +459,12 @@ DemBas_piramide_superpuestas_ggplot2 <- function(datosPiramide,
 
   if (porcentajes) {
     pyramidGH <- pyramidGH +
-      labs(y = "Porcentajes Población",
+      labs(y = "Porcentajes Poblaci\u00f3n",
            x = "Edades")
 
   } else {
     pyramidGH <- pyramidGH +
-      labs(y = "Población",
+      labs(y = "Poblaci\u00f3n",
            x = "Edades")
   }
 
@@ -610,12 +610,12 @@ DemBas_piramide_compuestasCateg_ggplot2 <- function(datosPiramide,
 
   if (porcentajes) {
     pyramidGH <- pyramidGH +
-      labs(y = "Porcentajes Población",
+      labs(y = "Porcentajes Poblaci\u00f3n",
            x = "Edades")
 
   } else {
     pyramidGH <- pyramidGH +
-      labs(y = "Población",
+      labs(y = "Poblaci\u00f3n",
            x = "Edades")
   }
 
@@ -798,12 +798,12 @@ DemBas_piramide_ggplot2_linea <- function(datosPiramide,
 
   if (porcentajes) {
     pyramidGH <- pyramidGH +
-      labs(y = "Porcentajes Población",
+      labs(y = "Porcentajes Poblaci\u00f3n",
            x = "Edades")
 
   } else {
     pyramidGH <- pyramidGH +
-      labs(y = "Población",
+      labs(y = "Poblaci\u00f3n",
            x = "Edades")
   }
 
@@ -1030,8 +1030,8 @@ DemBas_datos_piramidePorc <- function(datosPiramide,
 #'
 #' @export
 DemBas_piramidePorc <- function(datosPiramide,
-                               Gtitulo = "Pirámide Población",
-                               Gsubtitulo = "Año 2020",
+                               Gtitulo = "Pir\u00e1mide Poblaci\u00f3n",
+                               Gsubtitulo = "A\u00f1o 2020",
                                Gtitulo.X = "Porcentajes",
                                GHombresEtiq="Hombres",
                                GMujeresEtiq="Mujeres",
@@ -1332,8 +1332,8 @@ DemBas_v_generaciones <- function(x, Ano_ref = 2020) {
 DemBas_piramidePorc_Generaciones <- function(
     pop3,
     Ano_ref = 2020,
-    Gtitulo = "Pirámide Población",
-    Gsubtitulo = "Año 2020",
+    Gtitulo = "Pir\u00e1mide Poblaci\u00f3n",
+    Gsubtitulo = "A\u00f1o 2020",
     Gtitulo.X = "Porcentajes",
     GHombresEtiq = "Hombres",
     GMujeresEtiq = "Mujeres",
@@ -1395,7 +1395,7 @@ DemBas_piramidePorc_Generaciones <- function(
 
   pop3 <- pop3 %>%
     dplyr::mutate(GGEdad = dplyr::case_when(
-      Edad %in% levels(pop3$Edad)[1:3] ~ "Jóvenes",
+      Edad %in% levels(pop3$Edad)[1:3] ~ "J\u00f3venes",
       Edad %in% levels(pop3$Edad)[4:13] ~ "Adultos",
       TRUE ~ "Mayores"
     ))
@@ -1414,13 +1414,13 @@ DemBas_piramidePorc_Generaciones <- function(
   if (GpresentaResumen) {
     ResumenEstadistico <- paste0(
       "Porcentajes: Hombres=", round(Est_PorSexo[1], 2), "%, Mujeres=", round(Est_PorSexo[2], 2), "%,",
-      " Jóvenes=", round(Est_PorGGEdad["Jóvenes"], 2), "%, Adultos=", round(Est_PorGGEdad["Adultos"], 2),
+      " J\u00f3venes=", round(Est_PorGGEdad["J\u00f3venes"], 2), "%, Adultos=", round(Est_PorGGEdad["Adultos"], 2),
       "%, Mayores=", round(Est_PorGGEdad["Mayores"], 2), "%.",
-      "\nHombres-Jóvenes=", round(Est_PorGGEdadSexo[3,3], 2), "%, Mujeres-Jóvenes=", round(Est_PorGGEdadSexo[4,3], 2),
+      "\nHombres-J\u00f3venes=", round(Est_PorGGEdadSexo[3,3], 2), "%, Mujeres-J\u00f3venes=", round(Est_PorGGEdadSexo[4,3], 2),
       "%, Hombres-Adultos=", round(Est_PorGGEdadSexo[1,3], 2), "%, Mujeres-Adultas=", round(Est_PorGGEdadSexo[2,3], 2), "%.",
       "\nHombres-Mayores=", round(Est_PorGGEdadSexo[5,3], 2), "%, Mujeres-Mayores=", round(Est_PorGGEdadSexo[6,3], 2),
-      "%. Índice de Envejecimiento=",
-      round((Est_PorGGEdad["Mayores"] / Est_PorGGEdad["Jóvenes"]) * 100, 2), "%"
+      "%. \u00cdndice de Envejecimiento=",
+      round((Est_PorGGEdad["Mayores"] / Est_PorGGEdad["J\u00f3venes"]) * 100, 2), "%"
     )
   } else {
     ResumenEstadistico <- ""
@@ -1437,7 +1437,7 @@ DemBas_piramidePorc_Generaciones <- function(
       title = Gtitulo,
       subtitle = Gsubtitulo,
       caption = ResumenEstadistico,
-      y = "Porcentajes de población",
+      y = "Porcentajes de poblaci\u00f3n",
       x = "Grupos de Edad cumplida",
       fill = "Sexo"
     ) +
@@ -1643,7 +1643,7 @@ colores_defecto <- c("hombre" = "#4CA4DE", "mujer" = "#D342CE")
 #' }
 #'
 #' @export
-DemBas_piramide_absoluta <- function(datos, titulo = "Pirámide de Población", mostrar_limites = FALSE, colores = colores_defecto, intervalos = NULL, saltos_y = NULL, limite_x = NULL, etiqueta_x = NULL, etiqueta_y = NULL) {
+DemBas_piramide_absoluta <- function(datos, titulo = "Pir\u00e1mide de Poblaci\u00f3n", mostrar_limites = FALSE, colores = colores_defecto, intervalos = NULL, saltos_y = NULL, limite_x = NULL, etiqueta_x = NULL, etiqueta_y = NULL) {
   # Validar que los datos tengan las columnas necesarias
   if (!all(c("edad_grupo", "amplitud", "hombre", "mujer") %in% names(datos))) {
     stop("Los datos deben contener: edad_grupo, amplitud, hombre, mujer")
@@ -1709,7 +1709,7 @@ DemBas_piramide_absoluta <- function(datos, titulo = "Pirámide de Población", 
     ) +
     labs(
       title = titulo,
-      x = if (!is.null(etiqueta_x)) etiqueta_x else "Población (densidad)",
+      x = if (!is.null(etiqueta_x)) etiqueta_x else "Poblaci\u00f3n (densidad)",
       y = if (!is.null(etiqueta_y)) etiqueta_y else "Grupo de Edad",
       fill = "Sexo"
     ) +
@@ -1764,7 +1764,7 @@ DemBas_piramide_absoluta <- function(datos, titulo = "Pirámide de Población", 
 #' }
 #'
 #' @export
-DemBas_piramide_relativa <- function(datos, titulo = "Pirámide de Población", unidad_densidad = "años", mostrar_limites = FALSE, colores = colores_defecto, intervalos = NULL, saltos_y = NULL, limite_x = NULL, etiqueta_x = NULL, etiqueta_y = NULL) {
+DemBas_piramide_relativa <- function(datos, titulo = "Pir\u00e1mide de Poblaci\u00f3n", unidad_densidad = "a\u00f1os", mostrar_limites = FALSE, colores = colores_defecto, intervalos = NULL, saltos_y = NULL, limite_x = NULL, etiqueta_x = NULL, etiqueta_y = NULL) {
   # Validar que los datos tengan las columnas necesarias
   if (!all(c("edad_grupo", "amplitud", "hombre", "mujer") %in% names(datos))) {
     stop("Los datos deben contener: edad_grupo, amplitud, hombre, mujer")
@@ -1805,7 +1805,7 @@ DemBas_piramide_relativa <- function(datos, titulo = "Pirámide de Población", 
     etiqueta_unidad <- unidad_densidad
   } else {
     factor_escala <- unidad_numerica
-    etiqueta_unidad <- paste0(unidad_numerica, " años")
+    etiqueta_unidad <- paste0(unidad_numerica, " a\u00f1os")
   }
   
   # Procesar datos
@@ -1963,7 +1963,7 @@ DemBas_piramide_superpuesta_lineas <- function(datosPiramide,
       title = titulo,
       subtitle = subtitulo,
       x = "Edad simple",
-      y = "Porcentaje sobre la población total",
+      y = "Porcentaje sobre la poblaci\u00f3n total",
       colour = "Caso"
     ) +
     theme_minimal()
@@ -2088,7 +2088,7 @@ DemBas_piramide_superpuesta_mixta <- function(datosPiramide,
       title = titulo,
       subtitle = subtitulo,
       x = "Edad",
-      y = "Población",
+      y = "Poblaci\u00f3n",
       fill = "Sexo",
       color = "Sexo"
     ) +

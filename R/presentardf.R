@@ -165,7 +165,7 @@ DemBas_presentadf <- function(datos1, scaption = NULL,
                                   "condensed","responsive"),
             latex_options = c("striped","repeat_header","HOLD_position"),
             font_size = fuentesize,
-            repeat_header_text="(continúa)") %>%
+            repeat_header_text="(contin\u00faa)") %>%
           landscape()
 
       } else {
@@ -174,7 +174,7 @@ DemBas_presentadf <- function(datos1, scaption = NULL,
             bootstrap_options = c("striped", "hover",
                                   "condensed","responsive"),
             latex_options = c("striped","repeat_header","HOLD_position"),
-            repeat_header_text="(continúa)",
+            repeat_header_text="(contin\u00faa)",
             full_width = CompletaAncho) %>%
           landscape()
       }
@@ -195,7 +195,7 @@ DemBas_presentadf <- function(datos1, scaption = NULL,
                                 "condensed","responsive"),
           latex_options = c("striped","repeat_header","HOLD_position"),
           font_size = fuentesize,
-          repeat_header_text="(continúa)")
+          repeat_header_text="(contin\u00faa)")
     } else {
 
       kable(datos1,longtable=TRUE,booktabs=TRUE, caption = scaption)  %>%
@@ -203,7 +203,7 @@ DemBas_presentadf <- function(datos1, scaption = NULL,
           bootstrap_options = c("striped", "hover",
                                 "condensed","responsive"),
           latex_options = c("striped","repeat_header","HOLD_position"),
-          repeat_header_text="(continúa)",
+          repeat_header_text="(contin\u00faa)",
           full_width = CompletaAncho)
     }
   }
@@ -306,7 +306,7 @@ DemBas_presentadf_modelo01 <- function(df_tabla,
   }
   ktb01 %>%
     kable_styling(latex_options = c("striped","HOLD_position","repeat_header"),
-                  repeat_header_text = "\\textit{(continuación)}",
+                  repeat_header_text = "\\textit{(continuaci\u00f3n)}",
                   bootstrap_options = c("striped", "hover","condensed","responsive"),
                   position = "center",full_width = F,
                   font_size = tfuente) %>%
