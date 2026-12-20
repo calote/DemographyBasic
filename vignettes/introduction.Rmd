@@ -6,11 +6,6 @@ output:
     number_sections: true
     fig_caption: true
     keep_md: true
-  rmarkdown::pdf_document:
-    toc: true
-    number_sections: true
-    fig_caption: true
-    keep_tex: true
 vignette: >
   %\VignetteIndexEntry{Introduction to DemographyBasic}
   %\VignetteEncoding{UTF-8}
@@ -42,30 +37,19 @@ suppressWarnings(suppressMessages(library(DemographyBasic)))
 
 ```{r setup-suggests, results = "hide", message = FALSE}
 suggests <- c("ggthemes", "LexisPlotR", "mapSpain", "tidyr")
+faltan <- c()
 for (pkg in suggests) {
   if (!requireNamespace(pkg, quietly = TRUE)) {
-    msg <- switch(
-      tolower(Sys.info()["sysname"]),
-      linux = paste0(
-        "Package '", pkg, "' is required.\n",
-        "On Ubuntu/Debian, first install system libraries:\n",
-        "  sudo apt-get install -y libudunits2-dev libproj-dev libgdal-dev libgeos-dev\n",
-        "Then run: install.packages('", pkg, "')"
-      ),
-      darwin = paste0(
-        "Package '", pkg, "' is required.\n",
-        "On macOS, first install system libraries with Homebrew:\n",
-        "  brew install pkg-config gdal proj geos udunits\n",
-        "Then run: install.packages('", pkg, "')"
-      ),
-      windows = paste0(
-        "Package '", pkg, "' is required.\n",
-        "Install it with: install.packages('", pkg, "')"
-      )
-    )
-    stop(msg)
+    faltan <- c(faltan, pkg)
+    message("Package '", pkg, "' no disponible: los chunks que lo usan no se ejecutaran (instala el paquete y sus librerias de sistema para ver los resultados).")
+  } else {
+    suppressPackageStartupMessages(library(pkg, character.only = TRUE))
   }
-  library(pkg, character.only = TRUE)
+}
+# Sin los Suggests la vignette se limita a mostrar el codigo (nunca debe
+# tumbar R CMD build/check en maquinas o CI sin esos paquetes).
+if (length(faltan) > 0) {
+  knitr::opts_chunk$set(eval = FALSE)
 }
 ```
 
