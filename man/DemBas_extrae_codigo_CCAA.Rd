@@ -2,7 +2,7 @@
 % Please edit documentation in R/demografia.R
 \name{DemBas_extrae_codigo_CCAA}
 \alias{DemBas_extrae_codigo_CCAA}
-\title{Extrae el código numérico de comunidad autónoma de una columna de texto}
+\title{Extrae el código numérico de comunidad autónoma de una columna de texto (conserva los dos dígitos, sin conversión)}
 \usage{
 DemBas_extrae_codigo_CCAA(columna)
 }

@@ -331,6 +331,10 @@ DemBas_tablavida_abreviada2 <- function(mx) {
 #'   para cada grupo de edad. El primer elemento corresponde a la tasa de
 #'   mortalidad infantil (D0/N0) y los restantes son Dx/Px.
 #'
+#' @details La rejilla de edades es fija: 0, 1-4, 5-9, ..., 100+ (22 grupos).
+#'   `Px` y `Dx` deben seguir exactamente ese orden y esa longitud; el primer
+#'   elemento de ambos vectores se ignora (se usa `D0/N0` para la TMI).
+#'
 #' @examples
 #' # Datos de España 2003
 #' Px <- c(NA, 1627456, 1938350, 2104636, 2388049, 3070467, 3614444, 3545550,
@@ -373,6 +377,7 @@ DemBas_mx_abreviada <- function(Px, Dx, N0, D0) {
 #' @param dx Vector de defunciones en el intervalo.
 #' @param Mx Vector de tasas de mortalidad (para f_tb_Lx).
 #' @param Lx Vector de personas-año vividas (para f_tb_Tx, f_tb_ex, f_tb_Sx).
+#' @param Tx Vector acumulado de persona-años (para f_tb_ex).
 #' @param lx Vector de supervivientes (para f_tb_ex, f_tb_Sx).
 #' @param l0 Población inicial o radix (para f_tb_lx). Por defecto 100000.
 #'
@@ -658,6 +663,7 @@ DemBas_tablavida_completa_calculadora <- function(Mx, l0 = 100000,
 #' @param nLx Vector de personas-año vividas (para f_tba_Tx, f_tba_ex, f_tba_Sx).
 #' @param lx Vector de supervivientes (para f_tba_ex, f_tba_Sx).
 #' @param Lx Vector de personas-año vividas (para f_tba_Sx).
+#' @param Tx Vector acumulado de persona-años (para f_tba_ex).
 #'
 #' @name f_tba_nqx
 #' @aliases f_tba_nqx f_tba_npx f_tba_lx f_tba_ndx f_tba_nLx f_tba_Tx f_tba_ex f_tba_Sx

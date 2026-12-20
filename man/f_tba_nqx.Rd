@@ -43,6 +43,8 @@ f_tba_Sx(Lx, lx)
 \item{nLx}{Vector de personas-año vividas (para f_tba_Tx, f_tba_ex, f_tba_Sx).}
 
 \item{Lx}{Vector de personas-año vividas (para f_tba_Sx).}
+
+\item{Tx}{Vector acumulado de persona-años (para f_tba_ex).}
 }
 \description{
 Estas funciones calculan diferentes columnas de una tabla de vida

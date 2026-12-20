@@ -23,6 +23,11 @@ Vector numérico con las tasas centralizadas de mortalidad (nMx)
   para cada grupo de edad. El primer elemento corresponde a la tasa de
   mortalidad infantil (D0/N0) y los restantes son Dx/Px.
 }
+\details{
+La rejilla de edades es fija: 0, 1-4, 5-9, ..., 100+ (22 grupos).
+`Px` y `Dx` deben seguir exactamente ese orden y esa longitud; el primer
+elemento de ambos vectores se ignora (se usa `D0/N0` para la TMI).
+}
 \description{
 Calcula las tasas centralizadas de mortalidad (nMx) para grupos de edad
 quinquenales a partir de defunciones y población media, incluyendo el

@@ -63,27 +63,38 @@ Or equivalently with the command:
 suppressWarnings(suppressMessages(library(DemographyBasic)))
 ```
 
-Please note that when loading the "DemographyBasic" package, the following libraries 
-are automatically loaded in the order shown below, thus avoiding conflicts between 
-commonly used functions with the "tidyverse" system:
+Please note that when loading the "DemographyBasic" package, the packages
+declared in `Depends:` in `DESCRIPTION` (`pxR`, `kableExtra`, `legendry`,
+`dplyr`, `ggplot2`, `tibble`, `stringr`, `forcats`) are attached as usual in R;
+the `.onLoad` hook (`R/zzz.R`) only checks them with `requireNamespace()` and
+does not attach anything extra. Loading those libraries yourself before or
+after may mask/conflict functions (e.g. `dplyr::filter` over `stats::filter`):
+it is not recommended.
 
+## Life table variants
+
+There are several life-table entry points, kept for backwards compatibility
+with teaching materials. Prefer the first two for new code:
+
+| Function | Input | Output |
+|---|---|---|
+| `DemBas_tablavida_abreviada()` | quinquennial `nMx` (0, 1-4, 5-9, ..., open group) | tibble with `lx, ndx, nLx, Tx, ex, Sx` |
+| `DemBas_tablavida_completa()` | single-age `Mx` | complete life table |
+| `*_calculadora` variants | same inputs | same tables with the step-by-step calculator layout used in class |
+| `*_tidyverse` variants | same inputs | same tables as tidyverse tibbles |
+| `DemBas_tablavida2()`, `DemBas_tablavida_abreviada2()` | legacy inputs | legacy formats (kept for reproducibility of old materials) |
+
+All of them apply the midpoint death-distribution assumptions documented
+with the package (`a_x` coefficients); see the mortality chapter examples
+in `DemBas_tablavida_abreviada()`.
+
+## Tests
+
+The package ships a `testthat` suite (`tests/testthat/`) with reference
+values from Vinuesa & Puga's exercises (crude/specific rates, synthetic
+fertility index, mean age, generations, abbreviated life table
+properties). Run it with:
+
+```r
+devtools::test()
 ```
-pxR
-stringr
-reshape2
-jsonlite
-plyr
-tidyverse
-ggthemes
-ggh4x
-glue
-mapSpain
-kableExtra
-```
-
-Therefore, it is not recommended to load any of these libraries
-
-- either before 
-- or after 
-
-having loaded the "DemographyBasic" package.
