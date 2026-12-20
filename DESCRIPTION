@@ -1,7 +1,7 @@
 Package: DemographyBasic
 Type: Package
 Title: Calculate Basic Procedures Of Demography
-Version: 0.1.14
+Version: 0.1.15
 Authors@R: c(
     person(
       "Pedro", "Luque-Calvo",
@@ -14,7 +14,6 @@ Description: Functions Have Been Implemented To Calculate: Life Tables (Complete
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
-    pxR,
     kableExtra,
     legendry,
     dplyr,
@@ -31,6 +30,7 @@ Imports:
     glue,
     tidyr
 Suggests:
+    reshape2,
     rmarkdown,
     ggthemes,
     mapSpain,

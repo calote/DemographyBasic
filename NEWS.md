@@ -1,3 +1,20 @@
+# DemographyBasic 0.1.15 (2026-12-20)
+
+## Cambios de dependencias
+
+* `pxR` ya no es dependencia del paquete: la lectura de ficheros `.px`
+  (INE/IECA) está implementada internamente en `R/pxR2.R`
+  (`read_px()`, `DemBas_read_px()`, `DemBas_import_px_INE/IECA()`, y el
+  método S3 `as.data.frame.px` vendorizado, sin el que la conversión a
+  data.frame fallaba fuera de pxR),
+  sin llamadas a funciones de pxR en el resto del código. Se retira de
+  `Depends:` y del chequeo en `.onLoad` (`R/zzz.R`). Quien use
+  directamente funciones de pxR (p. ej. `readPx()`) en su propio código
+  debe instalar pxR por separado. Verificado con ficheros `.px`
+  reales de INE e IECA sin cargar pxR.
+* Se añade la nota de licencia junto al código derivado de pxR en
+  `R/pxR2.R` (pxR es GPL-3): consérvala al redistribuir el paquete.
+
 # DemographyBasic 0.1.14 (2026-12-20)
 
 ## Correcciones

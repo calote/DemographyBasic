@@ -1,6 +1,5 @@
 .onLoad <- function(libname, pkgname) {
   suppressPackageStartupMessages({
-    requireNamespace("pxR", quietly = TRUE)
     requireNamespace("kableExtra", quietly = TRUE)
     requireNamespace("legendry", quietly = TRUE)
     requireNamespace("dplyr", quietly = TRUE)

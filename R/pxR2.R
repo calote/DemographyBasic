@@ -20,6 +20,11 @@
 #
 #library(stringr)
 #library(plyr)
+#
+# NOTA DE LICENCIA: read_px() y DemBas_read_px() derivan del lector de
+# ficheros PX del paquete pxR (licencia GPL-3; ver el paquete pxR en CRAN),
+# con la modificacion indicada arriba. Al distribuir DemographyBasic,
+# conserva esta nota junto al codigo derivado.
 
 #datos = as.data.frame(read.px("9681.px"))
 # datos = read.px("9681.px")
@@ -277,6 +282,39 @@ DemBas_read_px <- function(filename, encoding = NULL,
 
 
   return(dt1)
+}
+
+
+#' Convierte un objeto px (de read_px) a data.frame
+#'
+#' Metodo S3 vendorizado desde pxR (GPL-3, ver nota de licencia en la
+#' cabecera de este fichero): sin el, `as.data.frame()` sobre el objeto
+#' de `read_px()` falla fuera de pxR. La rama "wide" usa `reshape2::dcast`
+#' (paquete en Suggests); el formato "long" por defecto no lo necesita.
+#'
+#' @method as.data.frame px
+#' @export
+as.data.frame.px <- function(x, ..., use.codes = FALSE,
+                             warnings.as.errors = TRUE, direction = "long") {
+  dat <- x$DATA$value
+  if (is.logical(use.codes) && use.codes) {
+    use.codes <- names(x$CODES)
+  }
+  if (!is.logical(use.codes)) {
+    for (var.name in intersect(use.codes, intersect(colnames(dat), names(x$CODES)))) {
+      dat[[var.name]] <- plyr::mapvalues(dat[[var.name]],
+                                          from = x$VALUES[[var.name]],
+                                          to = x$CODES[[var.name]])
+    }
+  }
+  if (direction == "wide") {
+    if (!requireNamespace("reshape2", quietly = TRUE)) {
+      stop("direction = \"wide\" necesita el paquete reshape2 (en Suggests)")
+    }
+    reshape2::dcast(dat, list(x$STUB$value, x$HEADING$value))
+  } else {
+    dat
+  }
 }
 
 
