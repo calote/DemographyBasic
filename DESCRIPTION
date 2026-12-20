@@ -1,7 +1,7 @@
 Package: DemographyBasic
 Type: Package
 Title: Calculate Basic Procedures Of Demography
-Version: 0.1.13
+Version: 0.1.14
 Authors@R: c(
     person(
       "Pedro", "Luque-Calvo",
@@ -24,7 +24,9 @@ Depends:
     forcats
 Imports:
     knitr,
+    plyr,
     RColorBrewer,
+    scales,
     ggh4x,
     glue,
     tidyr
@@ -32,8 +34,10 @@ Suggests:
     rmarkdown,
     ggthemes,
     mapSpain,
-    LexisPlotR
+    LexisPlotR,
+    testthat (>= 3.0.0)
 URL: https://github.com/calote/DemographyBasic
 BugReports: https://github.com/calote/DemographyBasic/issues
 VignetteBuilder: knitr
 RoxygenNote: 8.0.0.9000
+Config/testthat/edition: 3

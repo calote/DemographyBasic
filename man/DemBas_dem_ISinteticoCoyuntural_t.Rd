@@ -9,7 +9,10 @@ DemBas_dem_ISinteticoCoyuntural_t(vTasasEspecificas_x_t, amplitud_intEdad = 1)
 \arguments{
 \item{vTasasEspecificas_x_t}{Vector numérico con las tasas específicas
 por grupo de edad. Deben estar expresadas en tasas por 1
-(no por 1000).}
+(no por 1000). Ojo: si las tasas vienen por 1000 (p. ej. la salida
+de `DemBas_dem_TasaEspecifica_t()`), hay que dividirlas entre 1000
+antes de llamar a esta función, o el resultado saldrá multiplicado
+por 1000.}
 
 \item{amplitud_intEdad}{Valor numérico con la amplitud del intervalo
 de grupos de Edad (por defecto, es 1 para edades simples, pero si

@@ -18,7 +18,7 @@ Debe tener la misma longitud que vTasasEspecificas_x_t.}
 Valor numérico con la edad media del evento.
 }
 \description{
-Calcula la edad media al ocurrencia de un evento demográfico
+Calcula la edad media de ocurrencia de un evento demográfico
 (ej. edad media de la madre al nacimiento de sus hijos, edad media
 al matrimonio, etc.). Se calcula como la media ponderada de las
 marcas de clase de edad por las tasas específicas.

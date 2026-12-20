@@ -75,6 +75,9 @@ DemBas_dem_TasaGeneral_t <- function(NumEventos_t, PobMedia_Referida_t) {
 #'
 #' @export
 DemBas_dem_TasaEspecifica_t <- function(vNumEventos_x_t, vPobMedia_x_t) {
+  if (length(vNumEventos_x_t) != length(vPobMedia_x_t)) {
+    stop("vNumEventos_x_t y vPobMedia_x_t deben tener la misma longitud")
+  }
   return((vNumEventos_x_t / vPobMedia_x_t) * 1000)
 }
 
@@ -88,7 +91,10 @@ DemBas_dem_TasaEspecifica_t <- function(vNumEventos_x_t, vPobMedia_x_t) {
 #'
 #' @param vTasasEspecificas_x_t Vector numérico con las tasas específicas
 #'   por grupo de edad. Deben estar expresadas en tasas por 1
-#'   (no por 1000).
+#'   (no por 1000). Ojo: si las tasas vienen por 1000 (p. ej. la salida
+#'   de `DemBas_dem_TasaEspecifica_t()`), hay que dividirlas entre 1000
+#'   antes de llamar a esta función, o el resultado saldrá multiplicado
+#'   por 1000.
 #' @param amplitud_intEdad Valor numérico con la amplitud del intervalo
 #'   de grupos de Edad (por defecto, es 1 para edades simples, pero si
 #'   las tasas son para grupos quinquenales, se debe usar 5).
@@ -110,7 +116,7 @@ DemBas_dem_ISinteticoCoyuntural_t <- function(vTasasEspecificas_x_t, amplitud_in
 
 #' Calcula la edad media de un evento demográfico
 #'
-#' Calcula la edad media al ocurrencia de un evento demográfico
+#' Calcula la edad media de ocurrencia de un evento demográfico
 #' (ej. edad media de la madre al nacimiento de sus hijos, edad media
 #' al matrimonio, etc.). Se calcula como la media ponderada de las
 #' marcas de clase de edad por las tasas específicas.
@@ -132,9 +138,14 @@ DemBas_dem_ISinteticoCoyuntural_t <- function(vTasasEspecificas_x_t, amplitud_in
 #'
 #' @export
 DemBas_dem_EdadMedia_t <- function(vTasasEspecificas_x_t, Edad.marcas) {
-  numer <- sum(vTasasEspecificas_x_t * Edad.marcas, na.rm = TRUE) / 1000
-  denom <- DemBas_dem_ISinteticoCoyuntural_t(vTasasEspecificas_x_t)
-  return(numer / denom)
+  if (length(vTasasEspecificas_x_t) != length(Edad.marcas)) {
+    stop("vTasasEspecificas_x_t y Edad.marcas deben tener la misma longitud")
+  }
+  denominador <- sum(vTasasEspecificas_x_t, na.rm = TRUE)
+  if (!is.finite(denominador) || denominador == 0) {
+    stop("la suma de tasas es 0: la edad media es indefinida")
+  }
+  sum(vTasasEspecificas_x_t * Edad.marcas, na.rm = TRUE) / denominador
 }
 
 
@@ -174,7 +185,7 @@ DemBas_elimina_codigo_CCAA <- function(columna) {
 }
 
 
-#' Extrae el código numérico de comunidad autónoma de una columna de texto
+#' Extrae el código numérico de comunidad autónoma de una columna de texto (conserva los dos dígitos, sin conversión)
 #'
 #' Obtiene los dos dígitos iniciales de código de comunidad autónoma
 #' de los nombres de territorios que aparecen en los datos del INE.
@@ -530,7 +541,7 @@ DemBas_crea_colores_brewer <- function(cuantos, que_paletacolor = 3) {
 }
 
 
-#' Extrae el código numérico de comunidad autónoma del nombre
+#' Extrae el código de CCAA del nombre y lo convierte a formato SIANE (+60) si se pide
 #'
 #' Obtiene los dígitos iniciales de código de comunidad autónoma
 #' de los nombres que aparecen en los datos. Opcionalmente puede
