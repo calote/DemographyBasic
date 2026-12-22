@@ -33,6 +33,7 @@ Suggests:
     ggthemes,
     mapSpain,
     LexisPlotR,
+    patchwork,
     testthat (>= 3.0.0)
 URL: https://github.com/calote/DemographyBasic
 BugReports: https://github.com/calote/DemographyBasic/issues

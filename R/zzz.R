@@ -38,5 +38,8 @@ utils::globalVariables(c(
   "amplitud", "densidad", "densidad_ajustada", "dx", "edad_grupo", "ex",
   "hombre", "lx", "mujer", "nLx", "ndx", "npx", "nqx", "poblacion",
   "poblacion_ajustada", "poblacion_total", "porcentaje", "porcentaje_grafico",
-  "px", "qx", "sexo", "tipo", "total"
+  "px", "qx", "sexo", "tipo", "total",
+  # variables de las funciones nuevas (lexis, ternario, migracion):
+  "x", "y", "xend", "yend", "lab", "grupo", "punto",
+  "color", "flujo", "destino", "origen"
 ))
