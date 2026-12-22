@@ -18,6 +18,11 @@
 * `DemBas_proyecta_componentes()`: proyección por el método de
   cohortes-componentes (fecundidad x supervivencia x migración neta),
   con pasos de 1 o 5 años (Susino, cuadros 11.1-11.11).
+* `DemBas_presentadf_tinytable()` y
+  `DemBas_presentadf_modelo01_tinytable()`: variantes de las funciones
+  de presentación de tablas basadas en el paquete `tinytable` (Suggests),
+  compatibles con Quarto en HTML, Typst y LaTeX, donde kableExtra no
+  tiene salida Typst.
 
 # DemographyBasic 0.1.15 (2026-12-20)
 

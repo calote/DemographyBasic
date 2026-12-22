@@ -317,3 +317,111 @@ DemBas_presentadf_modelo01 <- function(df_tabla,
 
 }
 
+
+
+# Tabla: tinytable (HTML, Typst y LaTeX) ---------------------------------------
+
+#' Presenta un data.frame como tabla con tinytable (HTML, Typst o LaTeX)
+#'
+#' Equivalente a \code{\link{DemBas_presentadf}} pero con el paquete
+#' \pkg{tinytable} (en Suggests) en vez de knitr + kableExtra. La ventaja:
+#' el mismo objeto se renderiza bien en HTML, en PDF vía Typst y en PDF
+#' vía LaTeX, eligiendo el formato automáticamente según el chunk de
+#' Quarto/R Markdown donde se imprima. kableExtra no tiene salida Typst
+#' (cae a una tabla markdown sin estilo).
+#'
+#' Uso típico en un `.qmd`: basta el chunk con la llamada, tinytable
+#' detecta el formato de salida:
+#' \preformatted{
+#' ```{r}
+#' DemBas_presentadf_tinytable(datos, scaption = "Mi tabla")
+#' ```
+#' }
+#'
+#' @param datos1 data.frame o tibble con los datos a presentar.
+#' @param scaption Cadena de texto opcional con el título (caption) de la
+#'   tabla. Por defecto NULL.
+#' @param tfuente Tamaño de fuente en puntos (p. ej. 8, 10, 12), como en
+#'   \code{\link{DemBas_presentadf}}. Se convierte internamente a `em`
+#'   (puntos/12), que es la unidad que usa tinytable en HTML y Typst. Si
+#'   es NULL, el de defecto de tinytable.
+#' @param alineacion Cadena de alineación por columna para tinytable
+#'   (p. ej. `"lcr"`: izquierda, centro, derecha; una letra por columna).
+#'   Si es NULL, tinytable alinea texto a la izquierda y números a la
+#'   derecha.
+#' @param rayado Valor lógico. Si TRUE, aplica el tema rayado
+#'   (`theme_striped()`). Por defecto TRUE.
+#'
+#' @return Objeto `tinytable` listo para imprimir en el chunk (HTML,
+#'   Typst o LaTeX según el formato del documento) o guardar con
+#'   `tinytable::save_tt()`.
+#'
+#' @examples
+#' if (requireNamespace("tinytable", quietly = TRUE)) {
+#'   DemBas_presentadf_tinytable(mtcars[1:3, 1:3],
+#'                               scaption = "Primeras filas de mtcars")
+#' }
+#'
+#' @export
+DemBas_presentadf_tinytable <- function(datos1, scaption = NULL,
+                                        tfuente = NULL, alineacion = NULL,
+                                        rayado = TRUE) {
+  if (!requireNamespace("tinytable", quietly = TRUE))
+    stop("Package \"tinytable\" needed for this function. Please install it with install.packages(\"tinytable\").", call. = FALSE)
+
+  tab <- if (!is.null(alineacion)) {
+    tinytable::tt(datos1, caption = scaption, align = alineacion)
+  } else {
+    tinytable::tt(datos1, caption = scaption)
+  }
+  if (rayado) tab <- tinytable::theme_striped(tab)
+  tab <- tinytable::style_tt(tab, 0, bold = TRUE, background = "grey90")
+  if (!is.null(tfuente))
+    tab <- tinytable::style_tt(tab, i = 0:nrow(datos1), fontsize = tfuente / 12)
+  tinytable::format_tt(tab, escape = TRUE)
+}
+
+
+#' Presenta un data.frame como tabla con tinytable (modelo 01)
+#'
+#' Versión de \code{\link{DemBas_presentadf_tinytable}} con los parámetros
+#' de \code{\link{DemBas_presentadf_modelo01}} (nombres de columnas,
+#' alineación por columna y tamaño de fuente), pero generando la tabla
+#' con \pkg{tinytable} en vez de kableExtra, para poder usarla también
+#' en documentos Quarto con salida Typst.
+#'
+#' @param df_tabla data.frame o tibble con los datos a presentar.
+#' @param tfuente Tamaño de fuente para la tabla. Por defecto 8 (sin
+#'   efecto si se pasa NULL).
+#' @param leyendatabla Cadena de texto opcional con el título (caption)
+#'   de la tabla. Por defecto NULL.
+#' @param vCabecera Vector de caracteres opcional con los nombres de
+#'   columnas a usar en lugar de los originales. Debe tener la misma
+#'   longitud que el número de columnas. Por defecto NULL.
+#' @param valigncol Cadena de alineación por columna (p. ej. `"clclc"` en
+#'   la versión kableExtra; en tinytable se usan las letras `l`, `c`, `r`:
+#'   `"lclcc"`). Si es NULL, alineación por defecto de tinytable.
+#' @param rayado Valor lógico. Si TRUE, aplica el tema rayado. Por
+#'   defecto TRUE.
+#'
+#' @return Objeto `tinytable` (HTML, Typst o LaTeX según el documento).
+#'
+#' @examples
+#' if (requireNamespace("tinytable", quietly = TRUE)) {
+#'   DemBas_presentadf_modelo01_tinytable(
+#'     mtcars[1:3, 1:3], leyendatabla = "Ejemplo",
+#'     vCabecera = c("Marca", "Millas/gal", "Cilindros"))
+#' }
+#'
+#' @export
+DemBas_presentadf_modelo01_tinytable <- function(df_tabla, tfuente = 8,
+                                                 leyendatabla = NULL,
+                                                 vCabecera = NULL,
+                                                 valigncol = NULL,
+                                                 rayado = TRUE) {
+  if (!is.null(vCabecera)) colnames(df_tabla) <- vCabecera
+  DemBas_presentadf_tinytable(df_tabla, scaption = leyendatabla,
+                              tfuente = tfuente, alineacion = valigncol,
+                              rayado = rayado)
+}
+
