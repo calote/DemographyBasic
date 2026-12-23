@@ -1,6 +1,6 @@
 # Calcula la edad media de un evento demográfico
 
-Calcula la edad media al ocurrencia de un evento demográfico (ej. edad
+Calcula la edad media de ocurrencia de un evento demográfico (ej. edad
 media de la madre al nacimiento de sus hijos, edad media al matrimonio,
 etc.). Se calcula como la media ponderada de las marcas de clase de edad
 por las tasas específicas.
@@ -36,5 +36,5 @@ tasas <- c(0.001, 0.005, 0.015, 0.025, 0.035, 0.040, 0.030, 0.015, 0.005)
 marcas <- c(2.5, 7, 12, 17, 22, 27, 32, 37, 42)
 edad_media <- DemBas_dem_EdadMedia_t(tasas, marcas)
 edad_media
-#> [1] 0.02466374
+#> [1] 24.66374
 ```

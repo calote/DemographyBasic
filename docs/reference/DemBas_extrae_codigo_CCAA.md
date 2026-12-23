@@ -1,4 +1,4 @@
-# Extrae el código numérico de comunidad autónoma de una columna de texto
+# Extrae el código numérico de comunidad autónoma de una columna de texto (conserva los dos dígitos, sin conversión)
 
 Obtiene los dos dígitos iniciales de código de comunidad autónoma de los
 nombres de territorios que aparecen en los datos del INE.

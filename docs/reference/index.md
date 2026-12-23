@@ -12,8 +12,6 @@
   : Genera una paleta de colores usando RColorBrewer
 - [`DemBas_datos_piramidePorc()`](https://DemographyBasic.github.io/reference/DemBas_datos_piramidePorc.md)
   : Prepara datos de pirámide para visualización con porcentajes
-- [`DemBas_decomposicion_arriaga()`](https://DemographyBasic.github.io/reference/DemBas_decomposicion_arriaga.md)
-  : Descomposición Arriaga de la diferencia en esperanza de vida
 - [`DemBas_dem_EdadMedia_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_EdadMedia_t.md)
   : Calcula la edad media de un evento demográfico
 - [`DemBas_dem_ISinteticoCoyuntural_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_ISinteticoCoyuntural_t.md)
@@ -24,17 +22,22 @@
   : Calcula tasas específicas de mortalidad (por edad)
 - [`DemBas_dem_TasaGeneral_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TasaGeneral_t.md)
   : Calcula la tasa general de un evento demográfico
+- [`DemBas_diagrama_ternario()`](https://DemographyBasic.github.io/reference/DemBas_diagrama_ternario.md)
+  : Diagrama ternario de estructuras por grandes grupos de edad
 - [`DemBas_elimina_codigo_CCAA()`](https://DemographyBasic.github.io/reference/DemBas_elimina_codigo_CCAA.md)
   : Elimina el código de comunidad autónoma de una columna de texto
+- [`DemBas_estandarizacion()`](https://DemographyBasic.github.io/reference/DemBas_estandarizacion.md)
+  : Estandarización directa e indirecta de tasas
 - [`DemBas_etiquetas_gruposEdad()`](https://DemographyBasic.github.io/reference/DemBas_etiquetas_gruposEdad.md)
   : Genera etiquetas para grupos de edad quinquenales
 - [`DemBas_extrae_Num_Edad()`](https://DemographyBasic.github.io/reference/DemBas_extrae_Num_Edad.md)
   : Extrae la edad numérica de una columna de texto con formato
 - [`DemBas_extrae_codigo_CCAA()`](https://DemographyBasic.github.io/reference/DemBas_extrae_codigo_CCAA.md)
   : Extrae el código numérico de comunidad autónoma de una columna de
-  texto
-- [`DemBas_extrae_codigo_ccaa()`](https://DemographyBasic.github.io/reference/DemBas_extrae_codigo_ccaa.md)
-  : Extrae el código numérico de comunidad autónoma del nombre
+  texto (conserva los dos dígitos, sin conversión)
+- [`DemBas_extrae_codigo_ccaa()`](https://DemographyBasic.github.io/reference/DemBas_extrae_codigo_ccaa_siane.md)
+  : Extrae el código de CCAA del nombre y lo convierte a formato SIANE
+  (+60) si se pide
 - [`DemBas_extrae_codigo_provincia()`](https://DemographyBasic.github.io/reference/DemBas_extrae_codigo_provincia.md)
   : Extrae el código numérico de provincia del nombre
 - [`DemBas_extrae_notienen_codigos()`](https://DemographyBasic.github.io/reference/DemBas_extrae_notienen_codigos.md)
@@ -48,14 +51,14 @@
   : Descarga e importa archivos PC-Axis del IECA (Andalucía)
 - [`DemBas_import_px_INE()`](https://DemographyBasic.github.io/reference/DemBas_import_px_INE.md)
   : Descarga e importa archivos PC-Axis del INE (España)
-- [`DemBas_indicadores_demograficos()`](https://DemographyBasic.github.io/reference/DemBas_indicadores_demograficos.md)
-  : Función "todo en uno": calcula indicadores demográficos completos
-- [`DemBas_indicadores_estructura()`](https://DemographyBasic.github.io/reference/DemBas_indicadores_estructura.md)
-  : Calcula indicadores estructurales de una población
 - [`DemBas_leer_metadatos_px_IECA()`](https://DemographyBasic.github.io/reference/DemBas_leer_metadatos_px_IECA.md)
   : Lee los metadatos de un archivo PC-Axis del IECA (Andalucía)
 - [`DemBas_leer_metadatos_px_INE()`](https://DemographyBasic.github.io/reference/DemBas_leer_metadatos_px_INE.md)
   : Lee los metadatos de un archivo PC-Axis del INE
+- [`DemBas_lexis_valores()`](https://DemographyBasic.github.io/reference/DemBas_lexis_valores.md)
+  : Diagrama de Lexis con valores en los triángulos
+- [`DemBas_matriz_migracion()`](https://DemographyBasic.github.io/reference/DemBas_matriz_migracion.md)
+  : Matriz de migraciones: saldos y mapa de calor
 - [`DemBas_mx()`](https://DemographyBasic.github.io/reference/DemBas_mx.md)
   : Calcula las tasas centralizadas de mortalidad para edades simples
 - [`DemBas_mx_abreviada()`](https://DemographyBasic.github.io/reference/DemBas_mx_abreviada.md)
@@ -88,8 +91,13 @@
   : Presenta un data.frame como tabla formateada (LaTeX o HTML)
 - [`DemBas_presentadf_modelo01()`](https://DemographyBasic.github.io/reference/DemBas_presentadf_modelo01.md)
   : Presenta un data.frame como tabla formateada (modelo 01)
-- [`DemBas_proyeccion_lineal()`](https://DemographyBasic.github.io/reference/DemBas_proyeccion_lineal.md)
-  : Proyecta población por edad y sexo (modelo lineal o exponencial)
+- [`DemBas_presentadf_modelo01_tinytable()`](https://DemographyBasic.github.io/reference/DemBas_presentadf_modelo01_tinytable.md)
+  : Presenta un data.frame como tabla con tinytable (modelo 01)
+- [`DemBas_presentadf_tinytable()`](https://DemographyBasic.github.io/reference/DemBas_presentadf_tinytable.md)
+  : Presenta un data.frame como tabla con tinytable (HTML, Typst o
+  LaTeX)
+- [`DemBas_proyecta_componentes()`](https://DemographyBasic.github.io/reference/DemBas_proyecta_componentes.md)
+  : Proyección de población por el método de cohortes-componentes
 - [`DemBas_read_px()`](https://DemographyBasic.github.io/reference/DemBas_read_px.md)
   : Lee archivos en formato PC-Axis (.px)
 - [`DemBas_read_px_encodingIECA()`](https://DemographyBasic.github.io/reference/DemBas_read_px_encodingIECA.md)
@@ -116,8 +124,6 @@
   : Calcula la tabla de vida completa con redondeo manual
 - [`DemBas_tablavida_completa_tidyverse()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_completa_tidyverse.md)
   : Calcula la tabla de vida completa (método tidyverse)
-- [`DemBas_tfr()`](https://DemographyBasic.github.io/reference/DemBas_tfr.md)
-  : Calcula la Tasa Global de Fecundidad (TFR)
 - [`DemBas_url_px_IECA()`](https://DemographyBasic.github.io/reference/DemBas_url_px_IECA.md)
   : Construye la URL para descargar archivos PC-Axis del IECA
 - [`DemBas_url_px_INE()`](https://DemographyBasic.github.io/reference/DemBas_url_px_INE.md)

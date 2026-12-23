@@ -19,30 +19,19 @@ suppressWarnings(suppressMessages(library(DemographyBasic)))
 ``` r
 
 suggests <- c("ggthemes", "LexisPlotR", "mapSpain", "tidyr")
+faltan <- c()
 for (pkg in suggests) {
   if (!requireNamespace(pkg, quietly = TRUE)) {
-    msg <- switch(
-      tolower(Sys.info()["sysname"]),
-      linux = paste0(
-        "Package '", pkg, "' is required.\n",
-        "On Ubuntu/Debian, first install system libraries:\n",
-        "  sudo apt-get install -y libudunits2-dev libproj-dev libgdal-dev libgeos-dev\n",
-        "Then run: install.packages('", pkg, "')"
-      ),
-      darwin = paste0(
-        "Package '", pkg, "' is required.\n",
-        "On macOS, first install system libraries with Homebrew:\n",
-        "  brew install pkg-config gdal proj geos udunits\n",
-        "Then run: install.packages('", pkg, "')"
-      ),
-      windows = paste0(
-        "Package '", pkg, "' is required.\n",
-        "Install it with: install.packages('", pkg, "')"
-      )
-    )
-    stop(msg)
+    faltan <- c(faltan, pkg)
+    message("Package '", pkg, "' no disponible: los chunks que lo usan no se ejecutaran (instala el paquete y sus librerias de sistema para ver los resultados).")
+  } else {
+    suppressPackageStartupMessages(library(pkg, character.only = TRUE))
   }
-  library(pkg, character.only = TRUE)
+}
+# Sin los Suggests la vignette se limita a mostrar el codigo (nunca debe
+# tumbar R CMD build/check en maquinas o CI sin esos paquetes).
+if (length(faltan) > 0) {
+  knitr::opts_chunk$set(eval = FALSE)
 }
 ```
 
@@ -1035,7 +1024,7 @@ ggplot(df.rep, aes(x = Edades, y=dx, group = Sexo, colour = Sexo))  +
 ![](introduction_files/figure-html/unnamed-chunk-29-1.png)
 
 Se ha añadido la función
-“[`theme_solarized()`](http://jrnold.github.io/ggthemes/reference/theme_solarized.md)”
+“[`theme_solarized()`](https://jrnold.github.io/ggthemes/reference/theme_solarized.html)”
 que permite cambiar el aspecto general del gráfico (el tema “solarized”
 fija un fondo amarillo y otras características). Existen otros muchos
 tipos de temas predefinidos (consultar la ayuda de “ggplot2” y del
@@ -1749,7 +1738,7 @@ load(system.file("examples/pobmum19.RData", package = "DemographyBasic"))
 munic <- esp_get_munic(region = "Segovia") %>%  
   # Datos de ejemplo: Población INE
   left_join(pobmum19, by = c("cpro", "cmun"))
-#> ! The file to be downloaded has size 74.6 Mb.
+#> ! The file to download is "74.6 Mb".
 tmp = as.data.frame(munic[,c("name.x","cpro","pob19")])
 head(tmp[,1:3],10)
 #>                         name.x cpro pob19

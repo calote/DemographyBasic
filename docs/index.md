@@ -72,25 +72,43 @@ suppressWarnings(suppressMessages(library(DemographyBasic)))
 ```
 
 Please note that when loading the “DemographyBasic” package, the
-following libraries are automatically loaded in the order shown below,
-thus avoiding conflicts between commonly used functions with the
-“tidyverse” system:
+packages declared in `Depends:` in `DESCRIPTION` (`pxR`, `kableExtra`,
+`legendry`, `dplyr`, `ggplot2`, `tibble`, `stringr`, `forcats`) are
+attached as usual in R; the `.onLoad` hook (`R/zzz.R`) only checks them
+with [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html) and
+does not attach anything extra. Loading those libraries yourself before
+or after may mask/conflict functions
+(e.g. [`dplyr::filter`](https://dplyr.tidyverse.org/reference/filter.html)
+over [`stats::filter`](https://rdrr.io/r/stats/filter.html)): it is not
+recommended.
 
-    pxR
-    stringr
-    reshape2
-    jsonlite
-    plyr
-    tidyverse
-    ggthemes
-    ggh4x
-    glue
-    mapSpain
-    kableExtra
+## Life table variants
 
-Therefore, it is not recommended to load any of these libraries
+There are several life-table entry points, kept for backwards
+compatibility with teaching materials. Prefer the first two for new
+code:
 
-- either before
-- or after
+| Function | Input | Output |
+|----|----|----|
+| [`DemBas_tablavida_abreviada()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_abreviada.md) | quinquennial `nMx` (0, 1-4, 5-9, …, open group) | tibble with `lx, ndx, nLx, Tx, ex, Sx` |
+| [`DemBas_tablavida_completa()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_completa.md) | single-age `Mx` | complete life table |
+| `*_calculadora` variants | same inputs | same tables with the step-by-step calculator layout used in class |
+| `*_tidyverse` variants | same inputs | same tables as tidyverse tibbles |
+| [`DemBas_tablavida2()`](https://DemographyBasic.github.io/reference/DemBas_tablavida2.md), [`DemBas_tablavida_abreviada2()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_abreviada2.md) | legacy inputs | legacy formats (kept for reproducibility of old materials) |
 
-having loaded the “DemographyBasic” package.
+All of them apply the midpoint death-distribution assumptions documented
+with the package (`a_x` coefficients); see the mortality chapter
+examples in
+[`DemBas_tablavida_abreviada()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_abreviada.md).
+
+## Tests
+
+The package ships a `testthat` suite (`tests/testthat/`) with reference
+values from Vinuesa & Puga’s exercises (crude/specific rates, synthetic
+fertility index, mean age, generations, abbreviated life table
+properties). Run it with:
+
+``` r
+
+devtools::test()
+```

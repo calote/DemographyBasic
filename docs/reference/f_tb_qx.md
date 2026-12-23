@@ -52,3 +52,7 @@ f_tb_Sx(Lx, lx)
 - Lx:
 
   Vector de personas-año vividas (para f_tb_Tx, f_tb_ex, f_tb_Sx).
+
+- Tx:
+
+  Vector acumulado de persona-años (para f_tb_ex).
