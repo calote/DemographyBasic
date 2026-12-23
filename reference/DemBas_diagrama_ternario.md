@@ -3,8 +3,7 @@
 Representa composiciones de tres partes que suman 100 (jóvenes, adultos
 y mayores) en un triángulo equilátero: cada vértice es el 100 comparar
 territorios (un punto por territorio) y su evolución (trayectoria
-uniendo los puntos por año), como en las figuras 10.9 y 10.10 de Susino
-(2016).
+uniendo los puntos por año).
 
 ## Usage
 

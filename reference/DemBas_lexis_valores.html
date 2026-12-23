@@ -4,12 +4,16 @@ eje y, cohortes como diagonales a 45°) colocando los valores de cada
 cuadrado en sus dos triángulos: el superior izquierdo (`sup_izq`) y el
 inferior derecho (`inf_der`), separados por la diagonal de su cohorte.
 Es el formato habitual de los ejercicios de Lexis: defunciones por edad
-y año (Susino, fig. 2.2), flujos y efectivos (figs. 1.4-1.6), etc."><meta property="og:description" content="Dibuja uno o varios paneles de Lexis (periodo en el eje x, edad en el
+y año, flujos y efectivos, etc. Ejemplos de este tipo de diagramas
+aparecen en los manuales clásicos de ejercicios de demografía
+(p. ej. Susino, 2016)."><meta property="og:description" content="Dibuja uno o varios paneles de Lexis (periodo en el eje x, edad en el
 eje y, cohortes como diagonales a 45°) colocando los valores de cada
 cuadrado en sus dos triángulos: el superior izquierdo (`sup_izq`) y el
 inferior derecho (`inf_der`), separados por la diagonal de su cohorte.
 Es el formato habitual de los ejercicios de Lexis: defunciones por edad
-y año (Susino, fig. 2.2), flujos y efectivos (figs. 1.4-1.6), etc."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
+y año, flujos y efectivos, etc. Ejemplos de este tipo de diagramas
+aparecen en los manuales clásicos de ejercicios de demografía
+(p. ej. Susino, 2016)."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -53,7 +57,9 @@ eje y, cohortes como diagonales a 45°) colocando los valores de cada
 cuadrado en sus dos triángulos: el superior izquierdo (`sup_izq`) y el
 inferior derecho (`inf_der`), separados por la diagonal de su cohorte.
 Es el formato habitual de los ejercicios de Lexis: defunciones por edad
-y año (Susino, fig. 2.2), flujos y efectivos (figs. 1.4-1.6), etc.</p>
+y año, flujos y efectivos, etc. Ejemplos de este tipo de diagramas
+aparecen en los manuales clásicos de ejercicios de demografía
+(p. ej. Susino, 2016).</p>
     </div>
 
     <div class="section level2">
@@ -178,12 +184,12 @@ inferior izquierda. Por defecto `c(0.27, 0.82)`.</p></dd>
     (seguimiento de una generación). Son las dos lecturas clásicas del
     diagrama de Lexis.</p></li>
 <li><p>`cohortes` escribe los rótulos `G&lt;anio&gt;` a la derecha del panel,
-    a la altura de cada diagonal (como en la fig. 2.2 de Susino).</p></li>
+    a la altura de cada diagonal.</p></li>
 </ul></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## Datos de la figura 2.2 de Susino (2016): defunciones en España en 2011</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## Datos de ejemplo: defunciones en España en 2011, edades 55 a 60</span></span></span>
 <span class="r-in"><span><span class="va">datos22</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>panel <span class="op">=</span> <span class="st">"Varones"</span>, anio <span class="op">=</span> <span class="fl">2011</span>, edad <span class="op">=</span> <span class="fl">60</span><span class="op">:</span><span class="fl">55</span>,</span></span>
 <span class="r-in"><span>             sup_izq <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1049</span>, <span class="fl">940</span>, <span class="fl">992</span>, <span class="fl">892</span>, <span class="fl">857</span>, <span class="fl">777</span><span class="op">)</span>,</span></span>
