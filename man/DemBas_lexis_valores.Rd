@@ -76,7 +76,9 @@ eje y, cohortes como diagonales a 45°) colocando los valores de cada
 cuadrado en sus dos triángulos: el superior izquierdo (`sup_izq`) y el
 inferior derecho (`inf_der`), separados por la diagonal de su cohorte.
 Es el formato habitual de los ejercicios de Lexis: defunciones por edad
-y año (Susino, fig. 2.2), flujos y efectivos (figs. 1.4-1.6), etc.
+y año, flujos y efectivos, etc. Ejemplos de este tipo de diagramas
+aparecen en los manuales clásicos de ejercicios de demografía
+(p. ej. Susino, 2016).
 }
 \details{
 Detalles importantes:
@@ -95,11 +97,11 @@ Detalles importantes:
     (seguimiento de una generación). Son las dos lecturas clásicas del
     diagrama de Lexis.
   \item `cohortes` escribe los rótulos `G<anio>` a la derecha del panel,
-    a la altura de cada diagonal (como en la fig. 2.2 de Susino).
+    a la altura de cada diagonal.
 }
 }
 \examples{
-## Datos de la figura 2.2 de Susino (2016): defunciones en España en 2011
+## Datos de ejemplo: defunciones en España en 2011, edades 55 a 60
 datos22 <- rbind(
   data.frame(panel = "Varones", anio = 2011, edad = 60:55,
              sup_izq = c(1049, 940, 992, 892, 857, 777),

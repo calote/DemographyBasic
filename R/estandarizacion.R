@@ -4,8 +4,7 @@
 
 ## Tasas estandarizadas para comparar fenómenos (mortalidad, fecundidad,
 ## nupcialidad...) entre poblaciones con estructuras de edad distintas.
-## Es el tema del capítulo 7 de Susino (2016) y del 2 de Vinuesa y Puga
-## (2017): sin estandarizar se comparan estructuras, no riesgos.
+## Sin estandarizar se comparan estructuras, no riesgos.
 
 
 #' Estandarización directa e indirecta de tasas

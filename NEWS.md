@@ -3,21 +3,19 @@
 ## Nuevas funciones
 
 * `DemBas_lexis_valores()`: diagramas de Lexis con valores en los dos
-  triángulos de cada cuadrado (Susino, figs. 1.2-1.6, 2.2, 3.1, 4.2, 9.3),
+  triángulos de cada cuadrado,
   con opciones de superficie sombreada, pasillo transversal/longitudinal
   y cohorte resaltada. Usa LexisPlotR + ggplot2 + patchwork (Suggests).
 * `DemBas_diagrama_ternario()`: estructuras por grandes grupos de edad
-  (0-14, 15-64, 65+) en diagrama triangular, con trayectorias opcionales
-  (Susino, figs. 10.9-10.11).
+  (0-14, 15-64, 65+) en diagrama triangular, con trayectorias opcionales.
 * `DemBas_matriz_migracion()`: saldos migratorios (emigrantes,
   inmigrantes, neto, intercambio, efectividad) y mapa de calor de una
-  matriz origen-destino (Susino, cuadros 8.2-8.7).
+  matriz origen-destino.
 * `DemBas_estandarizacion()`: tasas estandarizadas por los métodos
-  directo e indirecto (SMR), con tabla de defunciones esperadas
-  (Susino, cap. 7).
+  directo e indirecto (SMR), con tabla de defunciones esperadas.
 * `DemBas_proyecta_componentes()`: proyección por el método de
   cohortes-componentes (fecundidad x supervivencia x migración neta),
-  con pasos de 1 o 5 años (Susino, cuadros 11.1-11.11).
+  con pasos de 1 o 5 años.
 * `DemBas_presentadf_tinytable()` y
   `DemBas_presentadf_modelo01_tinytable()`: variantes de las funciones
   de presentación de tablas basadas en el paquete `tinytable` (Suggests),

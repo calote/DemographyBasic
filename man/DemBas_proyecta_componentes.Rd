@@ -63,7 +63,7 @@ en este orden:
     edad y sexo en el grupo de destino.
 }
 El paso puede ser de 1 año (edades simples) o quinquenal (grupos de
-cinco años, `paso = 5`), como en los cuadros de Susino: en ese caso
+cinco años, `paso = 5`): en ese caso
 las tasas de fecundidad son nacimientos por mujer *durante el
 quinquenio* y `supervivencia` son los $l_x$ de los inicios de grupo.
 }

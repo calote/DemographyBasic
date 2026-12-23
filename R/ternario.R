@@ -4,8 +4,7 @@
 
 ## Diagrama triangular (ternario) de las estructuras por grandes grupos de
 ## edad (0-14, 15-64, 65 y más), el gráfico habitual del capítulo de
-## estructuras de Susino (2016, figs. 10.9-10.11) y del de estructuras en
-## Vinuesa (ed., 1997).
+## estructuras.
 ##
 ## Sin paquete ternario: las coordenadas baricéntricas se transforman a
 ## cartesianas a mano (vértices: jóvenes arriba, adultos abajo a la
@@ -18,8 +17,7 @@
 #' adultos y mayores) en un triángulo equilátero: cada vértice es el
 #' 100 % de un grupo y cada punto interior es una estructura. Permite
 #' comparar territorios (un punto por territorio) y su evolución
-#' (trayectoria uniendo los puntos por año), como en las figuras 10.9 y
-#' 10.10 de Susino (2016).
+#' (trayectoria uniendo los puntos por año).
 #'
 #' Detalles de lectura:
 #' \itemize{

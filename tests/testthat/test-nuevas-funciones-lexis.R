@@ -1,4 +1,4 @@
-test_that("DemBas_lexis_valores reproduce la Figura 2.2 de Susino", {
+test_that("DemBas_lexis_valores reproduce el ejemplo de defunciones 2011", {
   testthat::skip_if_not_installed("LexisPlotR")
   testthat::skip_if_not_installed("patchwork")
   datos22 <- rbind(

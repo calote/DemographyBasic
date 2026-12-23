@@ -41,8 +41,7 @@ Representa composiciones de tres partes que suman 100 (jóvenes,
 adultos y mayores) en un triángulo equilátero: cada vértice es el
 100 % de un grupo y cada punto interior es una estructura. Permite
 comparar territorios (un punto por territorio) y su evolución
-(trayectoria uniendo los puntos por año), como en las figuras 10.9 y
-10.10 de Susino (2016).
+(trayectoria uniendo los puntos por año).
 }
 \details{
 Detalles de lectura:

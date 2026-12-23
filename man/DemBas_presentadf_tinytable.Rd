@@ -18,8 +18,10 @@ DemBas_presentadf_tinytable(
 \item{scaption}{Cadena de texto opcional con el título (caption) de la
 tabla. Por defecto NULL.}
 
-\item{tfuente}{Tamaño de fuente opcional (p. ej. 8, 10, 12). Si es NULL,
-el de defecto de tinytable.}
+\item{tfuente}{Tamaño de fuente en puntos (p. ej. 8, 10, 12), como en
+\code{\link{DemBas_presentadf}}. Se convierte internamente a `em`
+(puntos/12), que es la unidad que usa tinytable en HTML y Typst. Si
+es NULL, el de defecto de tinytable.}
 
 \item{alineacion}{Cadena de alineación por columna para tinytable
 (p. ej. `"lcr"`: izquierda, centro, derecha; una letra por columna).

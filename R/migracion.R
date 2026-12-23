@@ -5,8 +5,7 @@
 ## Mapa de calor de una matriz de migraciones entre territorios, con el
 ## cálculo de emigrantes, inmigrantes, saldos netos e índice de
 ## efectividad migratoria. Es el artefacto habitual de los ejercicios de
-## migración (Susino 2016, cuadros 8.2, 8.3, 8.6 y 8.7; Vinuesa y Puga
-## 2017, cap. 4).
+## migración.
 
 
 #' Matriz de migraciones: saldos y mapa de calor

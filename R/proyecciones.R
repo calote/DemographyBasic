@@ -5,10 +5,8 @@
 ## Proyección demográfica por componentes: la población se hace avanzar
 ## paso a paso aplicando, a cada grupo de edad y sexo, las hipótesis de
 ## fecundidad (nacimientos), mortalidad (supervivencia de una tabla de
-## mortalidad) y migración neta. Es el procedimiento de los cuadros
-## 11.1-11.11 de Susino (2016) y del capítulo de proyecciones de
-## Vinuesa y Puga (2017): proyectar no es predecir, es condicionar a
-## hipótesis declaradas por componente.
+## mortalidad) y migración neta. Proyectar no es predecir: es condicionar
+## a hipótesis declaradas por componente.
 
 
 #' Proyección de población por el método de cohortes-componentes
@@ -26,7 +24,7 @@
 #'     edad y sexo en el grupo de destino.
 #' }
 #' El paso puede ser de 1 año (edades simples) o quinquenal (grupos de
-#' cinco años, `paso = 5`), como en los cuadros de Susino: en ese caso
+#' cinco años, `paso = 5`): en ese caso
 #' las tasas de fecundidad son nacimientos por mujer *durante el
 #' quinquenio* y `supervivencia` son los $l_x$ de los inicios de grupo.
 #'
