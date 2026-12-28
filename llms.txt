@@ -170,6 +170,8 @@ devtools::test()
   : Lee los metadatos de un archivo PC-Axis del IECA (Andalucía)
 - [`DemBas_leer_metadatos_px_INE()`](https://DemographyBasic.github.io/reference/DemBas_leer_metadatos_px_INE.md)
   : Lee los metadatos de un archivo PC-Axis del INE
+- [`DemBas_lexis_ggplot2()`](https://DemographyBasic.github.io/reference/DemBas_lexis_ggplot2.md)
+  : Diagrama de Lexis esquematico (periodo, edad y cohorte)
 - [`DemBas_lexis_valores()`](https://DemographyBasic.github.io/reference/DemBas_lexis_valores.md)
   : Diagrama de Lexis con valores en los triángulos
 - [`DemBas_matriz_migracion()`](https://DemographyBasic.github.io/reference/DemBas_matriz_migracion.md)
