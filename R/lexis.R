@@ -252,3 +252,63 @@ DemBas_lexis_valores <- function(datos, anio = NULL, aniosEje = NULL,
         hjust = 0.5, size = 11, lineheight = 1.15)))
   fig
 }
+
+#' Diagrama de Lexis esquematico (periodo, edad y cohorte)
+#'
+#' Dibuja el esquema vacio de un diagrama de Lexis: la franja vertical de un
+#' periodo sombreada, las horizontales de edad, las diagonales de cohorte a
+#' 45 grados y una cohorte resaltada en rojo. Sirve para situar stocks
+#' (puntos y lineas), flujos (areas) y diagonales de generacion antes de
+#' construir cualquier tasa. Es la version ligera (solo ggplot2) frente a
+#' [DemBas_lexis_valores()], que dibuja valores en los triangulos con
+#' LexisPlotR.
+#'
+#' @param ano Anno central: la vertical sombreada es el periodo
+#'   `[ano, ano + 1)`.
+#' @param cohorte Anno de nacimiento de la cohorte resaltada.
+#' @param aniosEje Vector `c(min, max)` del eje de periodo.
+#' @param edades Vector `c(min, max)` del eje de edad.
+#' @param titulo Titulo del grafico. Por defecto se construye como
+#'   `"Diagrama de Lexis · cohorte <cohorte>"`.
+#'
+#' @return Un objeto ggplot (imprimible o guardable con `ggsave()`).
+#' @export
+#'
+#' @examples
+#' DemBas_lexis_ggplot2()
+#' DemBas_lexis_ggplot2(ano = 2011, cohorte = 1950)
+DemBas_lexis_ggplot2 <- function(ano = 2024, cohorte = 1960,
+                                 aniosEje = c(ano - 30, ano + 10),
+                                 edades = c(0, 100), titulo = NULL) {
+  if (is.null(titulo))
+    titulo <- sprintf("Diagrama de Lexis \u00b7 cohorte %d", cohorte)
+  edades_grid <- seq(edades[1], edades[2], by = 10)
+  anios_grid <- seq(aniosEje[1], aniosEje[2], by = 5)
+  interceptos <- seq(ano - 100, ano + 30, by = 10)
+  ggplot2::ggplot() +
+    ggplot2::geom_rect(
+      data = data.frame(xmin = ano, xmax = ano + 1,
+                        ymin = edades[1], ymax = edades[2]),
+      ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax,
+                   ymin = .data$ymin, ymax = .data$ymax),
+      fill = "#DBEAFE", alpha = 0.8) +
+    ggplot2::geom_hline(yintercept = edades_grid,
+                        colour = "grey75", linewidth = 0.4) +
+    ggplot2::geom_vline(xintercept = anios_grid,
+                        colour = "grey75", linewidth = 0.4) +
+    ggplot2::geom_abline(slope = 1, intercept = interceptos,
+                         colour = "grey65", linewidth = 0.5,
+                         linetype = "dashed") +
+    ggplot2::geom_abline(slope = 1, intercept = -cohorte,
+                         colour = "#DC2626", linewidth = 1.2) +
+    ggplot2::geom_text(data = data.frame(x = ano + 0.5,
+                                         y = mean(edades)),
+                       ggplot2::aes(x, y),
+                       label = sprintf("Periodo %d", ano),
+                       colour = "#1D4ED8", angle = 90, vjust = -0.5,
+                       size = 3.5) +
+    ggplot2::coord_cartesian(xlim = aniosEje, ylim = edades) +
+    ggplot2::labs(title = titulo,
+                  x = "Tiempo (a\u00f1o)", y = "Edad exacta") +
+    ggplot2::theme_minimal(base_size = 12)
+}

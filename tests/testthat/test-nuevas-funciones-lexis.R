@@ -110,3 +110,11 @@ test_that("DemBas_proyecta_componentes: paso quinquenal", {
   p2005 <- r$proyeccion[r$proyeccion$anio == 2005 & r$proyeccion$sexo == "Mujer", ]
   expect_equal(p2005$poblacion[p2005$edad == 5], 99, tolerance = 1e-9)
 })
+
+test_that("DemBas_lexis_ggplot2: esquema de Lexis con cohorte resaltada", {
+  p <- DemBas_lexis_ggplot2(ano = 2024, cohorte = 1960)
+  expect_true(inherits(p, "ggplot"))
+  b <- ggplot2::ggplot_build(p)
+  expect_true(length(b$data) >= 5)
+  expect_equal(p$labels$title, "Diagrama de Lexis \u00b7 cohorte 1960")
+})

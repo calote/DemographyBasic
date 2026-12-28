@@ -1,3 +1,13 @@
+# DemographyBasic 0.1.17 (2026-12-28)
+
+## Nuevas funciones
+
+* `DemBas_lexis_ggplot2()`: esquema vacio de un diagrama de Lexis con
+  ggplot2 (periodo sombreado, rejilla de edad y diagonales de cohorte, una
+  resaltada), sin dependencia de LexisPlotR. Complementa a
+  `DemBas_lexis_valores()` para situar stocks, flujos y cohortes antes de
+  construir tasas. Portada desde el artefacto de Lexis de DemografiaApp.
+
 # DemographyBasic 0.1.16 (2026-12-23)
 
 ## Nuevas funciones
