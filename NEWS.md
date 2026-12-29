@@ -1,3 +1,12 @@
+# DemographyBasic 0.1.18 (2026-12-29)
+
+## Nuevas funciones
+
+* `DemBas_qx_intervalo()`: probabilidad de morir en un intervalo de `n`
+  años a partir de la tasa (Chiodo, lineal o binomial).
+* `DemBas_edad_mediana_defuncion()`: edad mediana a la defunción por
+  interpolación en los supervivientes.
+
 # DemographyBasic 0.1.17 (2026-12-28)
 
 ## Nuevas funciones
