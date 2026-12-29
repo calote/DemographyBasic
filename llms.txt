@@ -139,6 +139,8 @@ devtools::test()
   : Calcula la tasa general de un evento demográfico
 - [`DemBas_diagrama_ternario()`](https://DemographyBasic.github.io/reference/DemBas_diagrama_ternario.md)
   : Diagrama ternario de estructuras por grandes grupos de edad
+- [`DemBas_edad_mediana_defuncion()`](https://DemographyBasic.github.io/reference/DemBas_edad_mediana_defuncion.md)
+  : Edad mediana a la defunción de una tabla de vida
 - [`DemBas_elimina_codigo_CCAA()`](https://DemographyBasic.github.io/reference/DemBas_elimina_codigo_CCAA.md)
   : Elimina el código de comunidad autónoma de una columna de texto
 - [`DemBas_estandarizacion()`](https://DemographyBasic.github.io/reference/DemBas_estandarizacion.md)
@@ -215,6 +217,9 @@ devtools::test()
   LaTeX)
 - [`DemBas_proyecta_componentes()`](https://DemographyBasic.github.io/reference/DemBas_proyecta_componentes.md)
   : Proyección de población por el método de cohortes-componentes
+- [`DemBas_qx_intervalo()`](https://DemographyBasic.github.io/reference/DemBas_qx_intervalo.md)
+  : Probabilidad de morir en un intervalo a partir de la tasa de
+  mortalidad
 - [`DemBas_read_px()`](https://DemographyBasic.github.io/reference/DemBas_read_px.md)
   : Lee archivos en formato PC-Axis (.px)
 - [`DemBas_read_px_encodingIECA()`](https://DemographyBasic.github.io/reference/DemBas_read_px_encodingIECA.md)
