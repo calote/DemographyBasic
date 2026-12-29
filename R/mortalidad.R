@@ -47,7 +47,7 @@ DemBas_edad_mediana_defuncion <- function(x, lx) {
             !is.unsorted(x, strictly = TRUE), !is.unsorted(rev(lx)))
   mitad <- lx[1] / 2
   if (min(lx) > mitad) {
-    stop("La tabla no llega a la mitad de la raíz: falta la cola de edades.")
+    stop("La tabla no llega a la mitad de la ra\u00edz: falta la cola de edades.")
   }
   i <- max(which(lx >= mitad))
   if (i == length(lx)) return(x[i])
