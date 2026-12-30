@@ -8,6 +8,7 @@
 <url><loc>https://DemographyBasic.github.io/index.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/news/index.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_agrupar_variable.html</loc></url>
+<url><loc>https://DemographyBasic.github.io/reference/DemBas_ambitos_px.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_anade_GEdad5.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_asigna_codigos_CCAA.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_balance_cohorte.html</loc></url>
@@ -16,6 +17,8 @@
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_crea_colores_brewer.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_cruce_tasa.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_datos_piramidePorc.html</loc></url>
+<url><loc>https://DemographyBasic.github.io/reference/DemBas_datos_piramide_ine.html</loc></url>
+<url><loc>https://DemographyBasic.github.io/reference/DemBas_datos_piramide_px.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_decomposicion_arriaga.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_dem_EMNup_solt_t.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_dem_EdadMedia_abiertos_t.html</loc></url>
@@ -85,6 +88,7 @@
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_read_px_encodingIECA.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_redondear.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_redondear_df.html</loc></url>
+<url><loc>https://DemographyBasic.github.io/reference/DemBas_resuelve_ambito_px.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_saldo_migratorio.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_sobremortalidad.html</loc></url>
 <url><loc>https://DemographyBasic.github.io/reference/DemBas_tabla_migracion_abreviada.html</loc></url>

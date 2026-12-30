@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DemographyBasic</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,16 @@
       <small>Source: <a href="https://github.com/calote/DemographyBasic/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.20" id="demographybasic-0120-2026-12-30">DemographyBasic 0.1.20 (2026-12-30)<a class="anchor" aria-label="anchor" href="#demographybasic-0120-2026-12-30"></a></h2>
+<div class="section level3">
+<h3 id="nuevas-funciones-0-1-20">Nuevas funciones<a class="anchor" aria-label="anchor" href="#nuevas-funciones-0-1-20"></a></h3>
+<ul><li>
+<strong>Ámbitos en tablas PC-Axis:</strong> <code><a href="../reference/DemBas_ambitos_px.html">DemBas_ambitos_px()</a></code> lista los ámbitos (España, CCAA o provincias) de un data.frame leído con <code><a href="../reference/DemBas_read_px.html">DemBas_read_px()</a></code>, y <code><a href="../reference/DemBas_resuelve_ambito_px.html">DemBas_resuelve_ambito_px()</a></code> resuelve un ámbito por nombre (sin acentos ni mayúsculas), código de dos dígitos o etiqueta completa (<code>"01 Andalucía"</code>), devolviendo nombre, código y etiqueta exacta para filtrar.</li>
+<li>
+<strong>Datos de pirámide desde la ECP:</strong> <code><a href="../reference/DemBas_datos_piramide_px.html">DemBas_datos_piramide_px()</a></code> prepara el formato <code>Edad</code>/<code>Sexo</code>/<code>Poblacion</code>/<code>Caso</code> para <code><a href="../reference/DemBas_piramide_ggplot2.html">DemBas_piramide_ggplot2()</a></code> y <code><a href="../reference/DemBas_piramides_enfrentadas_ggplot2.html">DemBas_piramides_enfrentadas_ggplot2()</a></code> desde una tabla 59238/56945 ya leída (grupos quinquenales con <code><a href="../reference/DemBas_anade_GEdad5.html">DemBas_anade_GEdad5()</a></code>), y <code><a href="../reference/DemBas_datos_piramide_ine.html">DemBas_datos_piramide_ine()</a></code> lo hace descargando la tabla del INE en un paso. Sustituyen en el alumnado a los ayudantes equivalentes de DemografiaApp.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.19" id="demographybasic-0119-2026-12-30">DemographyBasic 0.1.19 (2026-12-30)<a class="anchor" aria-label="anchor" href="#demographybasic-0119-2026-12-30"></a></h2>
 <p>Nuevas familias de procedimientos detectadas al resolver los 34 ejercicios literales de los apuntes de Demografía (US) incorporados a DemografiaApp 0.1.3.</p>

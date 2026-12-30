@@ -4,6 +4,8 @@
 
 - [`DemBas_agrupar_variable()`](https://DemographyBasic.github.io/reference/DemBas_agrupar_variable.md)
   : Agrupa una variable continua en grupos de edad quinquenales
+- [`DemBas_ambitos_px()`](https://DemographyBasic.github.io/reference/DemBas_ambitos_px.md)
+  : Ámbitos territoriales presentes en un data.frame PC-Axis
 - [`DemBas_anade_GEdad5()`](https://DemographyBasic.github.io/reference/DemBas_anade_GEdad5.md)
   : Añade columnas de grupos de edad quinquenales a un data.frame
 - [`DemBas_asigna_codigos_CCAA()`](https://DemographyBasic.github.io/reference/DemBas_asigna_codigos_CCAA.md)
@@ -20,6 +22,10 @@
   : Primera edad en que una tasa supera un umbral
 - [`DemBas_datos_piramidePorc()`](https://DemographyBasic.github.io/reference/DemBas_datos_piramidePorc.md)
   : Prepara datos de pirámide para visualización con porcentajes
+- [`DemBas_datos_piramide_ine()`](https://DemographyBasic.github.io/reference/DemBas_datos_piramide_ine.md)
+  : Descarga la ECP del INE y prepara datos de pirámide quinquenal
+- [`DemBas_datos_piramide_px()`](https://DemographyBasic.github.io/reference/DemBas_datos_piramide_px.md)
+  : Prepara datos de pirámide quinquenal desde una tabla PC-Axis del INE
 - [`DemBas_decomposicion_arriaga()`](https://DemographyBasic.github.io/reference/DemBas_decomposicion_arriaga.md)
   : Descomposicion Arriaga de la diferencia en esperanza de vida
 - [`DemBas_dem_EMNup_solt_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_EMNup_solt_t.md)
@@ -166,6 +172,8 @@
   flotante
 - [`DemBas_redondear_df()`](https://DemographyBasic.github.io/reference/DemBas_redondear_df.md)
   : Redondea las columnas numéricas de un data.frame
+- [`DemBas_resuelve_ambito_px()`](https://DemographyBasic.github.io/reference/DemBas_resuelve_ambito_px.md)
+  : Resuelve un ámbito (nombre, código o etiqueta) en datos PC-Axis
 - [`DemBas_saldo_migratorio()`](https://DemographyBasic.github.io/reference/DemBas_saldo_migratorio.md)
   : Saldo migratorio por la ecuación compensatoria
 - [`DemBas_sobremortalidad()`](https://DemographyBasic.github.io/reference/DemBas_sobremortalidad.md)
