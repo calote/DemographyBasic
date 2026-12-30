@@ -16,7 +16,7 @@ DemBas_piramide_superpuestas_ggplot2(
   etiq.hombre = "Hombre",
   etiq.mujer = "Mujer",
   porc.X.ini = 0,
-  porc.X.by = 0.2
+  porc.X.by = 0.5
 )
 }
 \arguments{
@@ -59,7 +59,7 @@ Por defecto "Mujer".}
 Por defecto 0.}
 
 \item{porc.X.by}{Valor numérico para el intervalo de los ticks del
-eje Y. Por defecto 0.2.}
+eje Y. Por defecto 0.5.}
 }
 \value{
 Objeto ggplot2 con las pirámides superpuestas.

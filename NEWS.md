@@ -1,3 +1,14 @@
+# DemographyBasic 0.1.21 (2026-12-30)
+
+## Cambios
+
+* `DemBas_piramide_ggplot2()` y `DemBas_piramide_superpuestas_ggplot2()`:
+  el paso por defecto de los ticks de porcentaje (`porc.X.by`) pasa de
+  0.2 a 0.5, y `DemBas_piramides_enfrentadas_ggplot2()` acepta
+  `porc.X.ini`/`porc.X.by` (por defecto 1, solo porcentajes enteros):
+  antes las etiquetas del eje se apelotonaban («0.2% 0.4% …») y ahora
+  se muestran entre 7 y 13 valores legibles.
+
 # DemographyBasic 0.1.20 (2026-12-30)
 
 ## Nuevas funciones

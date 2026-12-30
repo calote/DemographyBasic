@@ -87,6 +87,23 @@ test_that("DemBas_datos_piramide_px agrupa por quinquenios y filtra", {
   expect_false(any(d$Edad == "85-89"))
 })
 
+test_that("los ticks de porcentaje no se apelotonan (0.5 simple, 1 enfrentadas)", {
+  f <- system.file("examples", "9663.px", package = "DemographyBasic")
+  skip_if(!nzchar(f))
+  px <- DemBas_read_px(f)
+  d <- DemBas_datos_piramide_px(px, "España", c(2017, 2018))
+
+  paso <- function(p) {
+    b <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x$breaks
+    diff(sort(unique(b[!is.na(b)])))[1]
+  }
+  p_enf <- DemBas_piramides_enfrentadas_ggplot2(d, porcentajes = TRUE,
+                                                 UsaCaso = TRUE)
+  expect_equal(paso(p_enf), 1)
+  p1 <- DemBas_piramide_ggplot2(d[d$Caso == "2018", ], porcentajes = TRUE)
+  expect_equal(paso(p1), 0.5)
+})
+
 test_that("DemBas_datos_piramide_px funciona con la ECP de ejemplo (9663)", {
   f <- system.file("examples", "9663.px", package = "DemographyBasic")
   skip_if(!nzchar(f))

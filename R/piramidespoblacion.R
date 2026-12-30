@@ -44,7 +44,8 @@
 #' @param porc.X.ini Valor numérico para el límite inferior inicial del
 #'   eje Y cuando se usan porcentajes. Por defecto 0.
 #' @param porc.X.by Valor numérico para el intervalo de los ticks del
-#'   eje Y cuando se usan porcentajes. Por defecto 0.2.
+#'   eje Y cuando se usan porcentajes. Por defecto 0.5 (p. ej. 1 para
+#'   mostrar solo los porcentajes enteros).
 #'
 #' @return Objeto ggplot2 con la pirámide poblacional.
 #'
@@ -82,7 +83,7 @@ DemBas_piramide_ggplot2 <- function(datosPiramide,
                                      UsaCaso = FALSE,
                                      etiq.hombre = "Hombre", etiq.mujer = "Mujer",
                                      colorear = "Sexo", colores = NULL,
-                                     porc.X.ini = 0, porc.X.by = 0.2) {
+                                     porc.X.ini = 0, porc.X.by = 0.5) {
   #colnames(datos)[2] = "Genero"
   #browser()
   df2 = datosPiramide
@@ -240,6 +241,11 @@ DemBas_piramide_ggplot2 <- function(datosPiramide,
 #'   cuadrícula de facetas.
 #' @param ncols Valor numérico opcional para el número de columnas de la
 #'   cuadrícula de facetas.
+#' @param porc.X.ini Valor numérico para el límite inferior inicial del
+#'   eje de porcentajes. Por defecto 0.
+#' @param porc.X.by Valor numérico para el intervalo de los ticks del
+#'   eje de porcentajes. Por defecto 1 (solo porcentajes enteros, para
+#'   que las etiquetas no se apelotonen en las facetas estrechas).
 #'
 #' @return Objeto ggplot2 con las pirámides enfrentadas en facetas.
 #'
@@ -252,12 +258,14 @@ DemBas_piramides_enfrentadas_ggplot2 <- function(datosPiramide,
                                                 UsaCaso = TRUE,
                                                 etiq.hombre = "Hombre", etiq.mujer = "Mujer",
                                                 colorear = "Sexo", colores = NULL,
-                                                nfilas = NULL, ncols = NULL) {
+                                                nfilas = NULL, ncols = NULL,
+                                                porc.X.ini = 0, porc.X.by = 1) {
   #browser()
   p = DemBas_piramide_ggplot2(datosPiramide,porcentajes,
                             etiquetas,etiquetas.size,UsaCaso,
                             etiq.hombre,etiq.mujer,
-                            colorear,colores)
+                            colorear,colores,
+                            porc.X.ini = porc.X.ini, porc.X.by = porc.X.by)
   p = p +
     facet_wrap( ~Caso, nrow = nfilas,ncol = ncols)
   p
@@ -307,7 +315,7 @@ DemBas_piramides_enfrentadas_ggplot2 <- function(datosPiramide,
 #' @param porc.X.ini Valor numérico para el límite inferior del eje Y.
 #'   Por defecto 0.
 #' @param porc.X.by Valor numérico para el intervalo de los ticks del
-#'   eje Y. Por defecto 0.2.
+#'   eje Y. Por defecto 0.5.
 #'
 #' @return Objeto ggplot2 con las pirámides superpuestas.
 #'
@@ -347,7 +355,7 @@ DemBas_piramide_superpuestas_ggplot2 <- function(datosPiramide,
                                                   transparente = FALSE,
                                                   alfa = 0.1, bar.size = 1,
                                                   etiq.hombre = "Hombre", etiq.mujer = "Mujer",
-                                                  porc.X.ini = 0, porc.X.by = 0.2) {
+                                                  porc.X.ini = 0, porc.X.by = 0.5) {
   #colnames(datos)[2] = "Genero"
   #browser()
   UsaCaso=TRUE
