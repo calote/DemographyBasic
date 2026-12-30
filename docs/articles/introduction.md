@@ -1738,7 +1738,7 @@ load(system.file("examples/pobmum19.RData", package = "DemographyBasic"))
 munic <- esp_get_munic(region = "Segovia") %>%  
   # Datos de ejemplo: Población INE
   left_join(pobmum19, by = c("cpro", "cmun"))
-#> ! The file to download is "74.6 Mb".
+#> ! The file to be downloaded has size 74.6 Mb.
 tmp = as.data.frame(munic[,c("name.x","cpro","pob19")])
 head(tmp[,1:3],10)
 #>                         name.x cpro pob19

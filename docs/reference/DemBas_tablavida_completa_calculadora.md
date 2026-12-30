@@ -9,7 +9,12 @@ en cada paso, imitando el proceso que se realizaría con una calculadora.
 ## Usage
 
 ``` r
-DemBas_tablavida_completa_calculadora(Mx, l0 = 1e+05, muestraSx = TRUE)
+DemBas_tablavida_completa_calculadora(
+  Mx,
+  l0 = 1e+05,
+  muestraSx = TRUE,
+  ultima_abierta = TRUE
+)
 ```
 
 ## Arguments
@@ -26,6 +31,11 @@ DemBas_tablavida_completa_calculadora(Mx, l0 = 1e+05, muestraSx = TRUE)
 - muestraSx:
 
   Valor lógico. Si TRUE, incluye la columna Sx en el resultado.
+
+- ultima_abierta:
+
+  Lógico. Por defecto TRUE (última edad abierta); FALSE calcula la
+  última fila como edad simple cerrada.
 
 ## Value
 

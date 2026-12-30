@@ -22,7 +22,9 @@ sus estructuras de edad:
 DemBas_estandarizacion(
   datos,
   metodo = c("directa", "indirecta"),
-  por_mil = FALSE
+  por_mil = FALSE,
+  tbm_tipo = NULL,
+  def_obs_total = NULL
 )
 ```
 
@@ -68,6 +70,19 @@ DemBas_estandarizacion(
   Lógico: expresar las tasas del resultado en tantos por mil (1000) en
   vez de tanto por uno.
 
+- tbm_tipo:
+
+  Opcional: tasa bruta conocida de la población tipo, en tanto por uno
+  (o multiplicada por \`1000\` si \`por_mil = TRUE\`). En el método
+  indirecto permite imponer una TBM publicada (p. ej. 9,5 ‰ para
+  EEUU 1960) en lugar de calcularla a partir de \`tasa_tipo\`.
+
+- def_obs_total:
+
+  Opcional: total de defunciones observadas en la población de estudio,
+  cuando no se dispone de \`def_estudio\` por grupo de edad (método
+  indirecto).
+
 ## Value
 
 Lista con \`tabla\` (data.frame por edad con defunciones esperadas),
@@ -108,6 +123,9 @@ DemBas_estandarizacion(d, metodo = "directa", por_mil = TRUE)
 #> $tasa_bruta_tipo
 #> [1] 10
 #> 
+#> $tasa_bruta_tipo_calculada
+#> [1] 10
+#> 
 #> $tasa_bruta_estudio
 #> [1] 20.16
 #> 
@@ -126,10 +144,10 @@ DemBas_estandarizacion(d, metodo = "indirecta", por_mil = TRUE)
 #> 1     0-39    50000     0.001       30000       0.0012          36
 #> 2    40-64    30000     0.005       30000       0.0060         180
 #> 3 65 y mas    20000     0.040       40000       0.0450        1800
-#>   def_esperadas
-#> 1            30
-#> 2           150
-#> 3          1600
+#>   def_esperadas def_observadas
+#> 1            30             36
+#> 2           150            180
+#> 3          1600           1800
 #> 
 #> $defunciones_esperadas
 #> [1] 1780
@@ -138,6 +156,9 @@ DemBas_estandarizacion(d, metodo = "indirecta", por_mil = TRUE)
 #> [1] 11.32584
 #> 
 #> $tasa_bruta_tipo
+#> [1] 10
+#> 
+#> $tasa_bruta_tipo_calculada
 #> [1] 10
 #> 
 #> $tasa_bruta_estudio
