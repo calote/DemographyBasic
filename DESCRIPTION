@@ -1,7 +1,7 @@
 Package: DemographyBasic
 Type: Package
 Title: Calculate Basic Procedures Of Demography
-Version: 0.1.19
+Version: 0.1.20
 Authors@R: c(
     person(
       "Pedro", "Luque-Calvo",

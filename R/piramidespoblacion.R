@@ -864,6 +864,119 @@ func_factor_to_numeric <- function(x) {
   return(as.numeric(as.character(x)))
 }
 
+#' Prepara datos de pirámide quinquenal desde una tabla PC-Axis del INE
+#'
+#' Filtra una tabla ECP del INE (59238 por CCAA o 56945 por provincias,
+#' leída con [DemBas_read_px()]) para un ámbito y uno o varios años a
+#' 1 de enero, agrupa la población por sexo y grupos quinquenales de
+#' edad con [DemBas_anade_GEdad5()] y devuelve el formato que exigen
+#' [DemBas_piramide_ggplot2()] y [DemBas_piramides_enfrentadas_ggplot2()]:
+#' columnas `Edad` (factor ordenado), `Sexo` (`"Hombre"`/`"Mujer"`),
+#' `Poblacion` y `Caso` (año como carácter). El ámbito se resuelve con
+#' [DemBas_resuelve_ambito_px()], aceptando nombre, código o etiqueta;
+#' la tabla puede no tener columna territorial si el ámbito es España.
+#'
+#' @param datos data.frame PC-Axis con columnas `Periodo`, `Sexo`,
+#'   `Edad.simple` y `value` (y, salvo para España sin columna
+#'   territorial, la columna de CCAA o provincias).
+#' @param ambito Nombre, código o etiqueta del ámbito (ver
+#'   [DemBas_resuelve_ambito_px()]).
+#' @param anos Uno o varios años (a 1 de enero) a incluir.
+#'
+#' @return tibble con columnas `Edad`, `Sexo`, `Poblacion` y `Caso`,
+#'   una fila por grupo quinquenal, sexo y año.
+#'
+#' @examples
+#' datos9663 <- DemBas_read_px(system.file("examples/9663.px",
+#'                                         package = "DemographyBasic"))
+#' piramide_2018 <- DemBas_datos_piramide_px(datos9663, "España", 2018)
+#' head(piramide_2018)
+#'
+#' @seealso [DemBas_piramide_ggplot2()],
+#'   [DemBas_piramides_enfrentadas_ggplot2()],
+#'   [DemBas_datos_piramide_ine()] para descargar la tabla en un paso.
+#'
+#' @export
+DemBas_datos_piramide_px <- function(datos, ambito, anos) {
+  res <- DemBas_resuelve_ambito_px(datos, ambito)
+  for (col in c("Periodo", "Sexo", "Edad.simple", "value")) {
+    if (!col %in% names(datos)) {
+      stop("Falta la columna '", col, "' en los datos; se esperaba una ",
+           "tabla ECP del INE (59238/56945).", call. = FALSE)
+    }
+  }
+  ano_datos <- suppressWarnings(as.integer(
+    sub("^1 de enero de\\s+", "", as.character(datos$Periodo))))
+  es_1_enero <- grepl("^1 de enero de\\s+\\d{4}$", as.character(datos$Periodo))
+  ausentes <- setdiff(as.integer(anos), unique(ano_datos[es_1_enero]))
+  if (length(ausentes)) {
+    stop("No hay datos a 1 de enero para: ", paste(ausentes, collapse = ", "),
+         call. = FALSE)
+  }
+  d <- datos
+  d$.ano <- ano_datos
+  d <- d[es_1_enero & d$.ano %in% as.integer(anos), , drop = FALSE]
+  if (!is.na(res$columna)) {
+    d <- d[as.character(d[[res$columna]]) == res$etiqueta, , drop = FALSE]
+  }
+  d <- d[as.character(d$Sexo) %in% c("Hombres", "Mujeres"), , drop = FALSE]
+  edad_txt <- as.character(d$Edad.simple)
+  d <- d[edad_txt != "Todas las edades" &
+           !(grepl("y más", edad_txt) & edad_txt != "100 y más años"), ,
+         drop = FALSE]
+  d$edad <- suppressWarnings(as.integer(sub("[^0-9].*$", "", as.character(d$Edad.simple))))
+  d <- d[!is.na(d$edad), , drop = FALSE]
+  if (!nrow(d)) {
+    stop("Sin datos de pirámide para el ámbito y los años pedidos.",
+         call. = FALSE)
+  }
+  out <- dplyr::transmute(
+    d,
+    edad = .data$edad,
+    Sexo = ifelse(as.character(.data$Sexo) == "Hombres", "Hombre", "Mujer"),
+    Poblacion = as.numeric(as.character(.data$value)),
+    Caso = as.character(.data$.ano))
+  out <- DemBas_anade_GEdad5(out, edad) |>
+    dplyr::group_by(GEdad5, GEdad5Num, Sexo, Caso) |>
+    dplyr::summarise(Poblacion = sum(Poblacion, na.rm = TRUE),
+                     .groups = "drop") |>
+    dplyr::arrange(GEdad5Num) |>
+    dplyr::mutate(Edad = factor(trimws(GEdad5),
+                                levels = unique(trimws(GEdad5)))) |>
+    dplyr::select(Edad, Sexo, Poblacion, Caso)
+  tibble::as_tibble(out)
+}
+
+#' Descarga la ECP del INE y prepara datos de pirámide quinquenal
+#'
+#' Equivalente a descargar la tabla con [DemBas_import_px_INE()] y
+#' llamar a [DemBas_datos_piramide_px()]: por defecto usa la tabla
+#' 59238 (CCAA); para provincias, `id = "56945"`.
+#'
+#' @param ambito Nombre, código o etiqueta del ámbito.
+#' @param anos Uno o varios años (a 1 de enero) a incluir.
+#' @param id Identificador de la tabla INE. Por defecto `"59238"`.
+#' @param ficheropx Ruta donde guardar el `.px` descargado; si es
+#'   `NULL` se usa un fichero temporal.
+#'
+#' @return tibble con `Edad`, `Sexo`, `Poblacion` y `Caso` (ver
+#'   [DemBas_datos_piramide_px()]).
+#'
+#' @examples
+#' \dontrun{
+#' datos <- DemBas_datos_piramide_ine("Andalucía", c(2014, 2024),
+#'                                     ficheropx = "datos/ine_59238.px")
+#' DemBas_piramides_enfrentadas_ggplot2(datos, porcentajes = TRUE,
+#'                                      UsaCaso = TRUE)
+#' }
+#'
+#' @export
+DemBas_datos_piramide_ine <- function(ambito, anos, id = "59238",
+                                      ficheropx = NULL) {
+  px <- DemBas_import_px_INE(id, ficheropx)
+  DemBas_datos_piramide_px(px, ambito, anos)
+}
+
 # datosPiramide
 # columnas: Edad (fac,num, simples: 0,1,2,...), Sexo (factor), Poblacion (num)
 

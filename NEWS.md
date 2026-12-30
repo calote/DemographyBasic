@@ -1,3 +1,21 @@
+# DemographyBasic 0.1.20 (2026-12-30)
+
+## Nuevas funciones
+
+* **Ámbitos en tablas PC-Axis:** `DemBas_ambitos_px()` lista los ámbitos
+  (España, CCAA o provincias) de un data.frame leído con
+  `DemBas_read_px()`, y `DemBas_resuelve_ambito_px()` resuelve un ámbito
+  por nombre (sin acentos ni mayúsculas), código de dos dígitos o
+  etiqueta completa (`"01 Andalucía"`), devolviendo nombre, código y
+  etiqueta exacta para filtrar.
+* **Datos de pirámide desde la ECP:** `DemBas_datos_piramide_px()`
+  prepara el formato `Edad`/`Sexo`/`Poblacion`/`Caso` para
+  `DemBas_piramide_ggplot2()` y `DemBas_piramides_enfrentadas_ggplot2()`
+  desde una tabla 59238/56945 ya leída (grupos quinquenales con
+  `DemBas_anade_GEdad5()`), y `DemBas_datos_piramide_ine()` lo hace
+  descargando la tabla del INE en un paso. Sustituyen en el alumnado a
+  los ayudantes equivalentes de DemografiaApp.
+
 # DemographyBasic 0.1.19 (2026-12-30)
 
 Nuevas familias de procedimientos detectadas al resolver los 34 ejercicios literales

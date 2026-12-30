@@ -222,6 +222,160 @@ DemBas_extrae_codigo_CCAA <- function(columna) {
 }
 
 
+.DemBas_norm_txt <- function(x) {
+  iconv(tolower(as.character(x)), from = "UTF-8", to = "ASCII//TRANSLIT",
+        sub = "")
+}
+
+.DemBas_col_territorial <- function(datos, tipo) {
+  candidatas <- switch(
+    tipo,
+    espana = c("Comunidades.y.ciudades.autónomas",
+               "Comunidades.y.Ciudades.Autónomas", "Provincias"),
+    ccaa = c("Comunidades.y.ciudades.autónomas",
+             "Comunidades.y.Ciudades.Autónomas"),
+    provincia = "Provincias"
+  )
+  col <- intersect(candidatas, names(datos))
+  if (length(col)) col[1] else NA_character_
+}
+
+#' Ámbitos territoriales presentes en un data.frame PC-Axis
+#'
+#' Lista los ámbitos (España, comunidades autónomas o provincias) que
+#' aparecen en la columna territorial de un data.frame leído con
+#' [DemBas_read_px()] (tablas INE 59238, 56945, etc.), con su código
+#' INE de dos dígitos, su nombre sin código y la etiqueta completa tal
+#' como viene en el fichero.
+#'
+#' @param datos data.frame devuelto por [DemBas_read_px()] o
+#'   [DemBas_import_px_INE()].
+#' @param tipo `"ccaa"`, `"provincia"` o `"espana"`. Por defecto
+#'   `"ccaa"`.
+#'
+#' @return data.frame con columnas `ambito_tipo`, `codigo`, `ambito`,
+#'   `etiqueta` y `columna` (nombre de la columna territorial en
+#'   `datos`). Para `"espana"` devuelve una fila con código `"00"` y,
+#'   si la tabla no tiene columna territorial, `etiqueta` y `columna`
+#'   son `NA`.
+#'
+#' @examples
+#' px <- data.frame(
+#'   Comunidades.y.ciudades.autónomas = c("01 Andalucía", "02 Aragón",
+#'                                        "Total Nacional"),
+#'   value = c(8631862, 1350000, 48619695))
+#' DemBas_ambitos_px(px, "ccaa")
+#' DemBas_ambitos_px(px, "espana")
+#'
+#' @export
+DemBas_ambitos_px <- function(datos, tipo = c("ccaa", "provincia", "espana")) {
+  tipo <- match.arg(tipo)
+  col <- .DemBas_col_territorial(datos, tipo)
+  if (is.na(col)) {
+    if (tipo == "espana") {
+      return(data.frame(ambito_tipo = "espana", codigo = "00",
+                        ambito = "España", etiqueta = NA_character_,
+                        columna = NA_character_, stringsAsFactors = FALSE))
+    }
+    stop("No se encuentra la columna territorial en los datos para el tipo '",
+         tipo, "'.", call. = FALSE)
+  }
+  vals <- sort(unique(as.character(datos[[col]])))
+  vals <- vals[!is.na(vals)]
+  codigo <- ifelse(grepl("^\\d\\d\\s", vals), substr(vals, 1, 2), NA_character_)
+  ambito <- DemBas_elimina_codigo_CCAA(vals)
+  norm <- .DemBas_norm_txt(vals)
+  if (tipo == "espana") {
+    keep <- norm %in% c("espana", "total nacional") | codigo == "00"
+    if (!any(keep)) {
+      stop("No se encuentra el ambito España (Total Nacional) en los datos.",
+           call. = FALSE)
+    }
+    out <- data.frame(ambito_tipo = "espana", codigo = "00",
+                      ambito = "España", etiqueta = vals[keep][1],
+                      columna = col, stringsAsFactors = FALSE)
+    return(out)
+  }
+  keep <- !(.DemBas_norm_txt(ambito) %in% c("total nacional", "total"))
+  data.frame(ambito_tipo = tipo, codigo = codigo[keep],
+             ambito = ambito[keep], etiqueta = vals[keep], columna = col,
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+#' Resuelve un ámbito (nombre, código o etiqueta) en datos PC-Axis
+#'
+#' Busca un ámbito en las categorías territoriales de un data.frame
+#' PC-Axis (leído con [DemBas_read_px()]) aceptando el nombre sin
+#' código (`"Andalucia"`), el código de dos dígitos (`"01"`) o la
+#' etiqueta completa (`"01 Andalucía"`), sin distinguir mayúsculas ni
+#' acentos. Es el paso previo para filtrar las tablas 59238/56945 y
+#' preparar datos de pirámide con [DemBas_datos_piramide_px()].
+#'
+#' @param datos data.frame PC-Axis (ver [DemBas_ambitos_px()]).
+#' @param ambito Nombre, código o etiqueta del ámbito buscado
+#'   (`"España"`, `"Andalucía"`, `"01"`, `"Sevilla"`, …).
+#' @param tipo `"auto"` (busca en España, CCAA y provincias),
+#'   `"espana"`, `"ccaa"` o `"provincia"`. Por defecto `"auto"`.
+#'
+#' @return Lista con `ambito` (nombre sin código), `ambito_tipo`,
+#'   `codigo` (dos dígitos; `"00"` para España), `etiqueta` (valor
+#'   exacto en la columna territorial, `NA` si la tabla no tiene
+#'   dicha columna) y `columna` (nombre de la columna territorial).
+#'
+#' @examples
+#' px <- data.frame(
+#'   Comunidades.y.ciudades.autónomas = c("01 Andalucía", "02 Aragón",
+#'                                        "Total Nacional"),
+#'   value = c(8631862, 1350000, 48619695))
+#' DemBas_resuelve_ambito_px(px, "Andalucia")
+#' DemBas_resuelve_ambito_px(px, "01")
+#' DemBas_resuelve_ambito_px(px, "España")
+#'
+#' @export
+DemBas_resuelve_ambito_px <- function(datos, ambito,
+                                     tipo = c("auto", "espana", "ccaa", "provincia")) {
+  tipo <- match.arg(tipo)
+  ambito_txt <- trimws(as.character(ambito)[1])
+  bus <- .DemBas_norm_txt(ambito_txt)
+  cod_bus <- if (grepl("^\\d{1,2}$", ambito_txt)) {
+    sprintf("%02d", as.integer(ambito_txt))
+  } else {
+    ambito_txt
+  }
+  es_espana <- bus %in% c("espana", "total nacional", "00")
+  if (es_espana && tipo %in% c("auto", "espana")) {
+    tab <- DemBas_ambitos_px(datos, "espana")
+    return(list(ambito = tab$ambito[1], ambito_tipo = "espana",
+                codigo = tab$codigo[1], etiqueta = tab$etiqueta[1],
+                columna = tab$columna[1]))
+  }
+  tipos_buscar <- if (tipo == "auto") c("ccaa", "provincia") else tipo
+  encontrados <- list()
+  for (tp in tipos_buscar) {
+    tab <- tryCatch(DemBas_ambitos_px(datos, tp), error = function(e) NULL)
+    if (is.null(tab)) next
+    hit <- which(tab$codigo == cod_bus |
+                   .DemBas_norm_txt(tab$ambito) == bus |
+                   .DemBas_norm_txt(tab$etiqueta) == bus)
+    for (h in hit) encontrados[[length(encontrados) + 1]] <- tab[h, ]
+  }
+  if (!length(encontrados)) {
+    stop("Ambito '", ambito_txt, "' no encontrado en los datos (prueba con ",
+         "el nombre o el codigo de dos digitos).", call. = FALSE)
+  }
+  tab <- do.call(rbind, encontrados)
+  claves <- unique(paste(tab$ambito_tipo, tab$codigo))
+  if (length(claves) > 1) {
+    stop("Ambito '", ambito_txt, "' ambiguo (coincide con: ",
+         paste(claves, collapse = ", "), "); especifica el argumento tipo.",
+         call. = FALSE)
+  }
+  list(ambito = tab$ambito[1], ambito_tipo = tab$ambito_tipo[1],
+       codigo = tab$codigo[1], etiqueta = tab$etiqueta[1],
+       columna = tab$columna[1])
+}
+
+
 #' Identifica los valores que no tienen código asignado
 #'
 #' Encuentra los elementos de una columna que no tienen un código
