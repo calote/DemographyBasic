@@ -41,5 +41,7 @@ utils::globalVariables(c(
   "px", "qx", "sexo", "tipo", "total",
   # variables de las funciones nuevas (lexis, ternario, migracion):
   "x", "y", "xend", "yend", "lab", "grupo", "punto",
-  "color", "flujo", "destino", "origen", "edad"
+  "color", "flujo", "destino", "origen", "edad",
+  # nuevas funciones de piramides/lexis (transmute y group_by):
+  ".data", "GEdad5", "GEdad5Num"
 ))

@@ -930,12 +930,12 @@ DemBas_datos_piramide_px <- function(datos, ambito, anos) {
   d <- d[as.character(d$Sexo) %in% c("Hombres", "Mujeres"), , drop = FALSE]
   edad_txt <- as.character(d$Edad.simple)
   d <- d[edad_txt != "Todas las edades" &
-           !(grepl("y más", edad_txt) & edad_txt != "100 y más años"), ,
+           !(grepl("y m\u00e1s", edad_txt) & edad_txt != "100 y m\u00e1s a\u00f1os"), ,
          drop = FALSE]
   d$edad <- suppressWarnings(as.integer(sub("[^0-9].*$", "", as.character(d$Edad.simple))))
   d <- d[!is.na(d$edad), , drop = FALSE]
   if (!nrow(d)) {
-    stop("Sin datos de pirámide para el ámbito y los años pedidos.",
+    stop("Sin datos de pir\u00e1mide para el \u00e1mbito y los a\u00f1os pedidos.",
          call. = FALSE)
   }
   out <- dplyr::transmute(

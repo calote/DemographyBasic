@@ -14,6 +14,7 @@ Description: Functions Have Been Implemented To Calculate: Life Tables (Complete
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
+    R (>= 4.1.0),
     kableExtra,
     legendry,
     dplyr,
@@ -33,6 +34,7 @@ Suggests:
     ggthemes,
     mapSpain,
     LexisPlotR,
+    sf,
     patchwork,
     tinytable,
     testthat (>= 3.0.0)

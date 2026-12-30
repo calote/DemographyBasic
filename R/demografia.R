@@ -230,10 +230,10 @@ DemBas_extrae_codigo_CCAA <- function(columna) {
 .DemBas_col_territorial <- function(datos, tipo) {
   candidatas <- switch(
     tipo,
-    espana = c("Comunidades.y.ciudades.autónomas",
-               "Comunidades.y.Ciudades.Autónomas", "Provincias"),
-    ccaa = c("Comunidades.y.ciudades.autónomas",
-             "Comunidades.y.Ciudades.Autónomas"),
+    espana = c("Comunidades.y.ciudades.aut\u00f3nomas",
+               "Comunidades.y.Ciudades.Aut\u00f3nomas", "Provincias"),
+    ccaa = c("Comunidades.y.ciudades.aut\u00f3nomas",
+             "Comunidades.y.Ciudades.Aut\u00f3nomas"),
     provincia = "Provincias"
   )
   col <- intersect(candidatas, names(datos))
@@ -274,7 +274,7 @@ DemBas_ambitos_px <- function(datos, tipo = c("ccaa", "provincia", "espana")) {
   if (is.na(col)) {
     if (tipo == "espana") {
       return(data.frame(ambito_tipo = "espana", codigo = "00",
-                        ambito = "España", etiqueta = NA_character_,
+                        ambito = "Espa\u00f1a", etiqueta = NA_character_,
                         columna = NA_character_, stringsAsFactors = FALSE))
     }
     stop("No se encuentra la columna territorial en los datos para el tipo '",
@@ -288,11 +288,11 @@ DemBas_ambitos_px <- function(datos, tipo = c("ccaa", "provincia", "espana")) {
   if (tipo == "espana") {
     keep <- norm %in% c("espana", "total nacional") | codigo == "00"
     if (!any(keep)) {
-      stop("No se encuentra el ambito España (Total Nacional) en los datos.",
+      stop("No se encuentra el ambito Espa\u00f1a (Total Nacional) en los datos.",
            call. = FALSE)
     }
     out <- data.frame(ambito_tipo = "espana", codigo = "00",
-                      ambito = "España", etiqueta = vals[keep][1],
+                      ambito = "Espa\u00f1a", etiqueta = vals[keep][1],
                       columna = col, stringsAsFactors = FALSE)
     return(out)
   }
