@@ -11,7 +11,7 @@ períodos. Utiliza internamente DemBas_piramide_ggplot2."><link rel="stylesheet"
 
     <a class="navbar-brand me-2" href="../index.html">DemographyBasic</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,7 +60,9 @@ períodos. Utiliza internamente <code><a href="DemBas_piramide_ggplot2.html">Dem
 <span>  colorear <span class="op">=</span> <span class="st">"Sexo"</span>,</span>
 <span>  colores <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nfilas <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ncols <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  ncols <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  porc.X.ini <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  porc.X.by <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -132,6 +134,17 @@ cuadrícula de facetas.</p></dd>
 <dt id="arg-ncols">ncols<a class="anchor" aria-label="anchor" href="#arg-ncols"></a></dt>
 <dd><p>Valor numérico opcional para el número de columnas de la
 cuadrícula de facetas.</p></dd>
+
+
+<dt id="arg-porc-x-ini">porc.X.ini<a class="anchor" aria-label="anchor" href="#arg-porc-x-ini"></a></dt>
+<dd><p>Valor numérico para el límite inferior inicial del
+eje de porcentajes. Por defecto 0.</p></dd>
+
+
+<dt id="arg-porc-x-by">porc.X.by<a class="anchor" aria-label="anchor" href="#arg-porc-x-by"></a></dt>
+<dd><p>Valor numérico para el intervalo de los ticks del
+eje de porcentajes. Por defecto 1 (solo porcentajes enteros, para
+que las etiquetas no se apelotonen en las facetas estrechas).</p></dd>
 
 </dl></div>
     <div class="section level2">

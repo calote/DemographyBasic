@@ -37,7 +37,7 @@ DemBas_piramide_ggplot2(
   colorear = "Sexo",
   colores = NULL,
   porc.X.ini = 0,
-  porc.X.by = 0.2
+  porc.X.by = 0.5
 )
 ```
 
@@ -108,7 +108,8 @@ DemBas_piramide_ggplot2(
 - porc.X.by:
 
   Valor numérico para el intervalo de los ticks del eje Y cuando se usan
-  porcentajes. Por defecto 0.2.
+  porcentajes. Por defecto 0.5 (p. ej. 1 para mostrar solo los
+  porcentajes enteros).
 
 ## Value
 

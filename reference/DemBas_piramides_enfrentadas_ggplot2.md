@@ -19,7 +19,9 @@ DemBas_piramides_enfrentadas_ggplot2(
   colorear = "Sexo",
   colores = NULL,
   nfilas = NULL,
-  ncols = NULL
+  ncols = NULL,
+  porc.X.ini = 0,
+  porc.X.by = 1
 )
 ```
 
@@ -91,6 +93,17 @@ DemBas_piramides_enfrentadas_ggplot2(
 
   Valor numérico opcional para el número de columnas de la cuadrícula de
   facetas.
+
+- porc.X.ini:
+
+  Valor numérico para el límite inferior inicial del eje de porcentajes.
+  Por defecto 0.
+
+- porc.X.by:
+
+  Valor numérico para el intervalo de los ticks del eje de porcentajes.
+  Por defecto 1 (solo porcentajes enteros, para que las etiquetas no se
+  apelotonen en las facetas estrechas).
 
 ## Value
 

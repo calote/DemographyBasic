@@ -20,7 +20,7 @@ DemBas_piramide_superpuestas_ggplot2(
   etiq.hombre = "Hombre",
   etiq.mujer = "Mujer",
   porc.X.ini = 0,
-  porc.X.by = 0.2
+  porc.X.by = 0.5
 )
 ```
 
@@ -95,7 +95,7 @@ DemBas_piramide_superpuestas_ggplot2(
 - porc.X.by:
 
   Valor numérico para el intervalo de los ticks del eje Y. Por defecto
-  0.2.
+  0.5.
 
 ## Value
 
