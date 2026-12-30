@@ -48,6 +48,14 @@ for (pkg in suggests) {
 }
 # Sin los Suggests la vignette se limita a mostrar el codigo (nunca debe
 # tumbar R CMD build/check en maquinas o CI sin esos paquetes).
+# sf < 1.1-0 no es compatible con vctrs/tidyverse actuales y hace fallar
+# los ejemplos de mapSpain al imprimir el ggplot con geom_sf().
+if (requireNamespace("sf", quietly = TRUE) &&
+    utils::packageVersion("sf") < "1.1-0") {
+  faltan <- c(faltan, "sf >= 1.1-0")
+  message("Package 'sf' demasiado antiguo (", utils::packageVersion("sf"),
+          "): actualiza con install.packages('sf') para ejecutar los mapas.")
+}
 if (length(faltan) > 0) {
   knitr::opts_chunk$set(eval = FALSE)
 }
