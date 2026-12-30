@@ -292,6 +292,13 @@ DemBas_read_px <- function(filename, encoding = NULL,
 #' de `read_px()` falla fuera de pxR. La rama "wide" usa `reshape2::dcast`
 #' (paquete en Suggests); el formato "long" por defecto no lo necesita.
 #'
+#' @param x Objeto `px` devuelto por [DemBas_read_px()].
+#' @param ... Argumentos adicionales (no utilizados).
+#' @param use.codes Lógico o vector de nombres de variables: si TRUE,
+#'   sustituye los códigos por sus etiquetas.
+#' @param warnings.as.errors Lógico: convertir avisos en errores.
+#' @param direction `"long"` (por defecto) o `"wide"`.
+#'
 #' @method as.data.frame px
 #' @export
 as.data.frame.px <- function(x, ..., use.codes = FALSE,

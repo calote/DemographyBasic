@@ -1,3 +1,61 @@
+# DemographyBasic 0.1.19 (2026-12-30)
+
+Nuevas familias de procedimientos detectadas al resolver los 34 ejercicios literales
+de los apuntes de Demografía (US) incorporados a DemografiaApp 0.1.3.
+
+## Nuevas funciones
+
+* **Nupcialidad:** `DemBas_pob_media_t()`, `DemBas_dem_TBNup_t()`,
+  `DemBas_dem_TGNup_t()`, `DemBas_dem_TENup_t()`, `DemBas_dem_ISNup_t()`,
+  `DemBas_dem_EdadMedia_abiertos_t()` y `DemBas_dem_EMNup_solt_t()`.
+* **Reproducción:** `DemBas_dem_SexRatioNacimiento_t()`,
+  `DemBas_dem_TasaBrutaReproduccion_t()` y
+  `DemBas_dem_TasaNetaReproduccion_t()`.
+* **Migraciones:** `DemBas_saldo_migratorio()`, `DemBas_indice_aloctonia()`,
+  `DemBas_tasas_migracion_supervivencia()`,
+  `DemBas_indicadores_matriz_migracion()` y
+  `DemBas_tabla_migracion_abreviada()`.
+* **Crecimiento de la población:** `DemBas_descomposicion_crecimiento()`
+  (no confundir con `DemBas_decomposicion_arriaga()`),
+  `DemBas_ecuacion_compensatoria()`, `DemBas_tasa_crecimiento()`,
+  `DemBas_tiempo_duplicacion()`, `DemBas_proyeccion_tasas_brutas()` y
+  `DemBas_proyecta_modelos()`.
+* **Cálculo sobre el diagrama de Lexis:** `DemBas_balance_cohorte()`,
+  `DemBas_tasas_lexis()`, `DemBas_tasa_especifica_lexis()`,
+  `DemBas_tipo_observacion()`, `DemBas_tipo_cociente()`,
+  `DemBas_edad_fecha()` y `DemBas_variacion_grupo_65mas()`.
+* **Utilidades:** `DemBas_tasas_mortalidad_infantil()`,
+  `DemBas_sobremortalidad()`, `DemBas_cruce_tasa()`,
+  `DemBas_edad_mediana_grupos()`, `DemBas_cociente_localizacion()`,
+  `DemBas_tipologia_ramas()`, `DemBas_completar_celda_tba()` y
+  `DemBas_tablavida_completa_tramo()`.
+
+## Cambios y correcciones
+
+* `DemBas_v_generaciones()` ahora empareja `Ano_ref` con cada elemento de `x`
+  cuando se pasa un vector de fechas (antes devolvía siempre la primera).
+* `DemBas_dem_ISinteticoCoyuntural_t()` admite `tasas_en = "por1000"` para
+  evitar dividir manualmente la salida de `DemBas_dem_TasaEspecifica_t()`.
+* `f_tb_qx()`, `f_tb_Lx()`, `DemBas_tablavida_completa()` y
+  `DemBas_tablavida_completa_calculadora()` admiten `ultima_abierta = FALSE`
+  para no forzar `q_ult = 1` ni `L_ult = l_ult / Mx_ult` en tramos no cerrados
+  o series de edades simples (por defecto TRUE, retrocompatible).
+* `DemBas_estandarizacion()` permite `tbm_tipo` (imponer la TBM conocida del
+  modelo en el método indirecto), `def_obs_total` (total de defunciones
+  observadas sin desagregar) y omite `tasa_tipo` en el método directo.
+* **Atención:** `DemBas_proyeccion_lineal()` reserva `"geometrico"` para
+  `P0 (1+r)^t` e implementa `"exponencial"` como `P0 e^{rt}`; añade
+  `"logistico"` (con `K`, `t0`), admite totales agregados sin columnas
+  `edad`/`sexo` y horizontes fraccionarios. El código que antes usaba
+  `"exponencial"` para crecimiento geométrico debe pasar a `"geometrico"`.
+
+## Tests
+
+* Seis nuevos ficheros de tests (`test-nupcialidad.R`, `test-reproduccion.R`,
+  `test-migracion-indicadores.R`, `test-crecimiento.R`, `test-lexis-calculo.R`
+  y `test-utilidades-demograficas.R`) con valores de referencia de los
+  ejercicios de los apuntes. Suite: 584 aserciones, 0 fallos.
+
 # DemographyBasic 0.1.18 (2026-12-29)
 
 ## Nuevas funciones

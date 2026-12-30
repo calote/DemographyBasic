@@ -4,7 +4,13 @@
 \alias{DemBas_tablavida_completa}
 \title{Calcula la tabla de vida completa (Rowland)}
 \usage{
-DemBas_tablavida_completa(Mx, l0 = 1e+05, redondeo = TRUE, muestraSx = TRUE)
+DemBas_tablavida_completa(
+  Mx,
+  l0 = 1e+05,
+  redondeo = TRUE,
+  muestraSx = TRUE,
+  ultima_abierta = TRUE
+)
 }
 \arguments{
 \item{Mx}{Vector numérico con las tasas centralizadas de mortalidad para
@@ -16,6 +22,11 @@ cada edad simple. Valores menores que 1 (tasas por persona).}
 convenciones demográficas estándar.}
 
 \item{muestraSx}{Valor lógico. Si TRUE, incluye la columna Sx en el resultado.}
+
+\item{ultima_abierta}{Lógico. Por defecto TRUE (última edad abierta:
+`q_ult = 1`, `L_ult = l_ult / Mx_ult`). Con FALSE se calcula la última
+fila como una edad simple cerrada, útil para tramos de tabla o series
+de mortalidad por edad simple.}
 }
 \value{
 tibble con la tabla de vida que contiene las columnas:

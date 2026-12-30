@@ -380,6 +380,11 @@ DemBas_mx_abreviada <- function(Px, Dx, N0, D0) {
 #' @param Tx Vector acumulado de persona-años (para f_tb_ex).
 #' @param lx Vector de supervivientes (para f_tb_ex, f_tb_Sx).
 #' @param l0 Población inicial o radix (para f_tb_lx). Por defecto 100000.
+#' @param ultima_abierta Lógico (para `f_tb_qx()` y `f_tb_Lx()`). Si TRUE
+#'   (por defecto, comportamiento clásico), la última edad se trata como
+#'   intervalo abierto: `q_ult = 1` y `L_ult = l_ult / Mx_ult`. Si FALSE,
+#'   `q_ult = 2*Mx_ult/(2+Mx_ult)` y `L_ult = l_ult - 0.5*dx_ult`, lo que
+#'   permite trabajar con tramos no cerrados o series de edades simples.
 #'
 #' @name f_tb_qx
 #' @aliases f_tb_qx f_tb_px f_tb_lx f_tb_dx f_tb_Lx f_tb_Tx f_tb_ex f_tb_Sx
@@ -387,9 +392,9 @@ NULL
 
 #' @rdname f_tb_qx
 #' @export
-f_tb_qx <- function(Mx) {
+f_tb_qx <- function(Mx, ultima_abierta = TRUE) {
   qx <- (2 * Mx) / (2 + Mx)
-  qx[length(qx)] <- 1
+  if (isTRUE(ultima_abierta)) qx[length(qx)] <- 1
   qx
 }
 
@@ -420,11 +425,13 @@ f_tb_dx <- function(lx, qx) {
 
 #' @rdname f_tb_qx
 #' @export
-f_tb_Lx <- function(lx, dx, Mx) {
+f_tb_Lx <- function(lx, dx, Mx, ultima_abierta = TRUE) {
   Lx <- lx - 0.5 * dx
   Lx[1] <- 0.3 * lx[1] + 0.7 * lx[2]
   Lx[2] <- 0.4 * lx[2] + 0.6 * lx[3]
-  Lx[length(Lx)] <- lx[length(lx)] / Mx[length(Mx)]
+  if (isTRUE(ultima_abierta)) {
+    Lx[length(Lx)] <- lx[length(lx)] / Mx[length(Mx)]
+  }
   Lx
 }
 
@@ -467,6 +474,10 @@ f_tb_Sx <- function(Lx, lx) {
 #' @param redondeo Valor lógico. Si TRUE, redondea los resultados según
 #'   convenciones demográficas estándar.
 #' @param muestraSx Valor lógico. Si TRUE, incluye la columna Sx en el resultado.
+#' @param ultima_abierta Lógico. Por defecto TRUE (última edad abierta:
+#'   `q_ult = 1`, `L_ult = l_ult / Mx_ult`). Con FALSE se calcula la última
+#'   fila como una edad simple cerrada, útil para tramos de tabla o series
+#'   de mortalidad por edad simple.
 #'
 #' @return tibble con la tabla de vida que contiene las columnas:
 #'   \describe{
@@ -516,15 +527,17 @@ f_tb_Sx <- function(Lx, lx) {
 #'
 #' @export
 DemBas_tablavida_completa <- function(Mx, l0 = 100000, redondeo = TRUE,
-                                      muestraSx = TRUE) {
+                                      muestraSx = TRUE, ultima_abierta = TRUE) {
   noredondeo=!redondeo
   edades = as.character((1:length(Mx))-1)
-  edades[length(edades)] = paste0(edades[length(edades)],"+")
-  qx = f_tb_qx(Mx)
+  if (isTRUE(ultima_abierta)) {
+    edades[length(edades)] = paste0(edades[length(edades)],"+")
+  }
+  qx = f_tb_qx(Mx, ultima_abierta = ultima_abierta)
   px = f_tb_px(qx)
   lx = f_tb_lx(px,l0)
   dx = f_tb_dx(lx,qx)
-  Lx = f_tb_Lx(lx,dx,Mx)
+  Lx = f_tb_Lx(lx,dx,Mx, ultima_abierta = ultima_abierta)
   Tx = f_tb_Tx(Lx)
   ex = f_tb_ex(Tx,lx)
   Sx = f_tb_Sx(Lx,lx)
@@ -570,6 +583,8 @@ DemBas_tablavida_completa <- function(Mx, l0 = 100000, redondeo = TRUE,
 #'   cada edad simple.
 #' @param l0 Valor numérico con la población inicial (radix). Por defecto 100000.
 #' @param muestraSx Valor lógico. Si TRUE, incluye la columna Sx en el resultado.
+#' @param ultima_abierta Lógico. Por defecto TRUE (última edad abierta); FALSE
+#'   calcula la última fila como edad simple cerrada.
 #'
 #' @return tibble con la tabla de vida calculada con redondeo manual.
 #'
@@ -604,11 +619,14 @@ DemBas_tablavida_completa <- function(Mx, l0 = 100000, redondeo = TRUE,
 #'
 #' @export
 DemBas_tablavida_completa_calculadora <- function(Mx, l0 = 100000,
-                                                   muestraSx = TRUE) {
+                                                   muestraSx = TRUE,
+                                                   ultima_abierta = TRUE) {
   edades = as.character((1:length(Mx))-1)
-  edades[length(edades)] = paste0(edades[length(edades)],"+")
+  if (isTRUE(ultima_abierta)) {
+    edades[length(edades)] = paste0(edades[length(edades)],"+")
+  }
   Mx = DemBas_redondear(Mx,5)
-  qx = f_tb_qx(Mx)
+  qx = f_tb_qx(Mx, ultima_abierta = ultima_abierta)
   qx = DemBas_redondear(qx,5)
   px = f_tb_px(qx)
   px = DemBas_redondear(px,5)
@@ -616,7 +634,7 @@ DemBas_tablavida_completa_calculadora <- function(Mx, l0 = 100000,
   lx = DemBas_redondear(lx,0)
   dx = f_tb_dx(lx,qx)
   dx = DemBas_redondear(dx,0)
-  Lx = f_tb_Lx(lx,dx,Mx)
+  Lx = f_tb_Lx(lx,dx,Mx, ultima_abierta = ultima_abierta)
   Lx = DemBas_redondear(Lx,0)
   Tx = f_tb_Tx(Lx)
   Tx = DemBas_redondear(Tx,0)

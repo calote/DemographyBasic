@@ -4,7 +4,12 @@
 \alias{DemBas_tablavida_completa_calculadora}
 \title{Calcula la tabla de vida completa con redondeo manual}
 \usage{
-DemBas_tablavida_completa_calculadora(Mx, l0 = 1e+05, muestraSx = TRUE)
+DemBas_tablavida_completa_calculadora(
+  Mx,
+  l0 = 1e+05,
+  muestraSx = TRUE,
+  ultima_abierta = TRUE
+)
 }
 \arguments{
 \item{Mx}{Vector numérico con las tasas centralizadas de mortalidad para
@@ -13,6 +18,9 @@ cada edad simple.}
 \item{l0}{Valor numérico con la población inicial (radix). Por defecto 100000.}
 
 \item{muestraSx}{Valor lógico. Si TRUE, incluye la columna Sx en el resultado.}
+
+\item{ultima_abierta}{Lógico. Por defecto TRUE (última edad abierta); FALSE
+calcula la última fila como edad simple cerrada.}
 }
 \value{
 tibble con la tabla de vida calculada con redondeo manual.

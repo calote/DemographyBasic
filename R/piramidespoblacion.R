@@ -1218,7 +1218,14 @@ DemBas_generaciones <- function(x, Ano_ref = 2020) {
 #'
 #' @export
 DemBas_v_generaciones <- function(x, Ano_ref = 2020) {
-  return(sapply(x,DemBas_generaciones, Ano_ref = Ano_ref))
+  if (length(Ano_ref) == 1L) {
+    return(vapply(x, DemBas_generaciones, "", Ano_ref = Ano_ref,
+                  USE.NAMES = FALSE))
+  }
+  if (length(Ano_ref) != length(x)) {
+    stop("Ano_ref debe tener longitud 1 o la misma longitud que x")
+  }
+  mapply(DemBas_generaciones, x, Ano_ref = Ano_ref, USE.NAMES = FALSE)
 }
 
 

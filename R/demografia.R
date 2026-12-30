@@ -98,6 +98,10 @@ DemBas_dem_TasaEspecifica_t <- function(vNumEventos_x_t, vPobMedia_x_t) {
 #' @param amplitud_intEdad Valor numérico con la amplitud del intervalo
 #'   de grupos de Edad (por defecto, es 1 para edades simples, pero si
 #'   las tasas son para grupos quinquenales, se debe usar 5).
+#' @param tasas_en `"por1"` (por defecto) si las tasas están expresadas
+#'   en tanto por uno, o `"por1000"` si vienen por cada 1.000 (p. ej. la
+#'   salida directa de [DemBas_dem_TasaEspecifica_t()]), en cuyo caso se
+#'   dividen entre 1.000 antes de sumar.
 #'
 #' @return Valor numérico con el número medio de sucesos por individuo.
 #'
@@ -107,10 +111,17 @@ DemBas_dem_TasaEspecifica_t <- function(vNumEventos_x_t, vPobMedia_x_t) {
 #'                       0.030, 0.015, 0.005, 0.001)
 #' isf <- DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad, amplitud_intEdad = 5)
 #' isf
+#' DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad * 1000, 5,
+#'                                   tasas_en = "por1000")
 #'
 #' @export
-DemBas_dem_ISinteticoCoyuntural_t <- function(vTasasEspecificas_x_t, amplitud_intEdad = 1) {
-  return(sum(vTasasEspecificas_x_t * amplitud_intEdad, na.rm = TRUE))
+DemBas_dem_ISinteticoCoyuntural_t <- function(vTasasEspecificas_x_t,
+                                             amplitud_intEdad = 1,
+                                             tasas_en = c("por1", "por1000")) {
+  tasas_en <- match.arg(tasas_en)
+  v <- if (tasas_en == "por1000") vTasasEspecificas_x_t / 1000 else
+    vTasasEspecificas_x_t
+  return(sum(v * amplitud_intEdad, na.rm = TRUE))
 }
 
 
@@ -548,6 +559,8 @@ DemBas_crea_colores_brewer <- function(cuantos, que_paletacolor = 3) {
 #' convertir los códigos al formato SIANE (sumando 60 al código
 #' numérico).
 #'
+#' @rdname DemBas_extrae_codigo_CCAA
+#' @aliases DemBas_extrae_codigo_ccaa
 #' @param vCCAA Vector de tipo character con los nombres que incluyen
 #'   el código de comunidad autónoma al inicio (ej. "01 Andalucía",
 #'   "02 Aragón").

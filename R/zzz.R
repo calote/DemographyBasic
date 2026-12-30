@@ -41,5 +41,5 @@ utils::globalVariables(c(
   "px", "qx", "sexo", "tipo", "total",
   # variables de las funciones nuevas (lexis, ternario, migracion):
   "x", "y", "xend", "yend", "lab", "grupo", "punto",
-  "color", "flujo", "destino", "origen"
+  "color", "flujo", "destino", "origen", "edad"
 ))

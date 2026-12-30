@@ -7,7 +7,9 @@
 DemBas_estandarizacion(
   datos,
   metodo = c("directa", "indirecta"),
-  por_mil = FALSE
+  por_mil = FALSE,
+  tbm_tipo = NULL,
+  def_obs_total = NULL
 )
 }
 \arguments{
@@ -29,6 +31,15 @@ DemBas_estandarizacion(
 
 \item{por_mil}{Lógico: expresar las tasas del resultado en tantos por
 mil (1000) en vez de tanto por uno.}
+
+\item{tbm_tipo}{Opcional: tasa bruta conocida de la población tipo, en
+tanto por uno (o multiplicada por `1000` si `por_mil = TRUE`). En el
+método indirecto permite imponer una TBM publicada (p. ej. 9,5 ‰ para
+EEUU 1960) en lugar de calcularla a partir de `tasa_tipo`.}
+
+\item{def_obs_total}{Opcional: total de defunciones observadas en la
+población de estudio, cuando no se dispone de `def_estudio` por grupo
+de edad (método indirecto).}
 }
 \value{
 Lista con `tabla` (data.frame por edad con defunciones

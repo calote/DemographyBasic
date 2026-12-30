@@ -4,7 +4,11 @@
 \alias{DemBas_dem_ISinteticoCoyuntural_t}
 \title{Calcula el Indicador Sintético de Fecundidad (ISF) coyuntural}
 \usage{
-DemBas_dem_ISinteticoCoyuntural_t(vTasasEspecificas_x_t, amplitud_intEdad = 1)
+DemBas_dem_ISinteticoCoyuntural_t(
+  vTasasEspecificas_x_t,
+  amplitud_intEdad = 1,
+  tasas_en = c("por1", "por1000")
+)
 }
 \arguments{
 \item{vTasasEspecificas_x_t}{Vector numérico con las tasas específicas
@@ -17,6 +21,11 @@ por 1000.}
 \item{amplitud_intEdad}{Valor numérico con la amplitud del intervalo
 de grupos de Edad (por defecto, es 1 para edades simples, pero si
 las tasas son para grupos quinquenales, se debe usar 5).}
+
+\item{tasas_en}{`"por1"` (por defecto) si las tasas están expresadas
+en tanto por uno, o `"por1000"` si vienen por cada 1.000 (p. ej. la
+salida directa de [DemBas_dem_TasaEspecifica_t()]), en cuyo caso se
+dividen entre 1.000 antes de sumar.}
 }
 \value{
 Valor numérico con el número medio de sucesos por individuo.
@@ -33,5 +42,7 @@ tasas_fecundidad <- c(0.001, 0.005, 0.015, 0.025, 0.035, 0.040,
                       0.030, 0.015, 0.005, 0.001)
 isf <- DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad, amplitud_intEdad = 5)
 isf
+DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad * 1000, 5,
+                                  tasas_en = "por1000")
 
 }
