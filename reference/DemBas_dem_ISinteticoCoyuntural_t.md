@@ -8,7 +8,11 @@ experimentara las tasas observadas en el período).
 ## Usage
 
 ``` r
-DemBas_dem_ISinteticoCoyuntural_t(vTasasEspecificas_x_t, amplitud_intEdad = 1)
+DemBas_dem_ISinteticoCoyuntural_t(
+  vTasasEspecificas_x_t,
+  amplitud_intEdad = 1,
+  tasas_en = c("por1", "por1000")
+)
 ```
 
 ## Arguments
@@ -28,6 +32,13 @@ DemBas_dem_ISinteticoCoyuntural_t(vTasasEspecificas_x_t, amplitud_intEdad = 1)
   defecto, es 1 para edades simples, pero si las tasas son para grupos
   quinquenales, se debe usar 5).
 
+- tasas_en:
+
+  \`"por1"\` (por defecto) si las tasas están expresadas en tanto por
+  uno, o \`"por1000"\` si vienen por cada 1.000 (p. ej. la salida
+  directa de \[DemBas_dem_TasaEspecifica_t()\]), en cuyo caso se dividen
+  entre 1.000 antes de sumar.
+
 ## Value
 
 Valor numérico con el número medio de sucesos por individuo.
@@ -40,5 +51,8 @@ tasas_fecundidad <- c(0.001, 0.005, 0.015, 0.025, 0.035, 0.040,
                       0.030, 0.015, 0.005, 0.001)
 isf <- DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad, amplitud_intEdad = 5)
 isf
+#> [1] 0.86
+DemBas_dem_ISinteticoCoyuntural_t(tasas_fecundidad * 1000, 5,
+                                  tasas_en = "por1000")
 #> [1] 0.86
 ```

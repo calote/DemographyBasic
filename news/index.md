@@ -1,5 +1,101 @@
 # Changelog
 
+## DemographyBasic 0.1.19 (2026-12-30)
+
+Nuevas familias de procedimientos detectadas al resolver los 34
+ejercicios literales de los apuntes de Demografía (US) incorporados a
+DemografiaApp 0.1.3.
+
+### Nuevas funciones
+
+- **Nupcialidad:**
+  [`DemBas_pob_media_t()`](https://DemographyBasic.github.io/reference/DemBas_pob_media_t.md),
+  [`DemBas_dem_TBNup_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TBNup_t.md),
+  [`DemBas_dem_TGNup_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TGNup_t.md),
+  [`DemBas_dem_TENup_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TENup_t.md),
+  [`DemBas_dem_ISNup_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_ISNup_t.md),
+  [`DemBas_dem_EdadMedia_abiertos_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_EdadMedia_abiertos_t.md)
+  y
+  [`DemBas_dem_EMNup_solt_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_EMNup_solt_t.md).
+- **Reproducción:**
+  [`DemBas_dem_SexRatioNacimiento_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_SexRatioNacimiento_t.md),
+  [`DemBas_dem_TasaBrutaReproduccion_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TasaBrutaReproduccion_t.md)
+  y
+  [`DemBas_dem_TasaNetaReproduccion_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TasaNetaReproduccion_t.md).
+- **Migraciones:**
+  [`DemBas_saldo_migratorio()`](https://DemographyBasic.github.io/reference/DemBas_saldo_migratorio.md),
+  [`DemBas_indice_aloctonia()`](https://DemographyBasic.github.io/reference/DemBas_indice_aloctonia.md),
+  [`DemBas_tasas_migracion_supervivencia()`](https://DemographyBasic.github.io/reference/DemBas_tasas_migracion_supervivencia.md),
+  [`DemBas_indicadores_matriz_migracion()`](https://DemographyBasic.github.io/reference/DemBas_indicadores_matriz_migracion.md)
+  y
+  [`DemBas_tabla_migracion_abreviada()`](https://DemographyBasic.github.io/reference/DemBas_tabla_migracion_abreviada.md).
+- **Crecimiento de la población:**
+  [`DemBas_descomposicion_crecimiento()`](https://DemographyBasic.github.io/reference/DemBas_descomposicion_crecimiento.md)
+  (no confundir con
+  [`DemBas_decomposicion_arriaga()`](https://DemographyBasic.github.io/reference/DemBas_decomposicion_arriaga.md)),
+  [`DemBas_ecuacion_compensatoria()`](https://DemographyBasic.github.io/reference/DemBas_ecuacion_compensatoria.md),
+  [`DemBas_tasa_crecimiento()`](https://DemographyBasic.github.io/reference/DemBas_tasa_crecimiento.md),
+  [`DemBas_tiempo_duplicacion()`](https://DemographyBasic.github.io/reference/DemBas_tiempo_duplicacion.md),
+  [`DemBas_proyeccion_tasas_brutas()`](https://DemographyBasic.github.io/reference/DemBas_proyeccion_tasas_brutas.md)
+  y
+  [`DemBas_proyecta_modelos()`](https://DemographyBasic.github.io/reference/DemBas_proyecta_modelos.md).
+- **Cálculo sobre el diagrama de Lexis:**
+  [`DemBas_balance_cohorte()`](https://DemographyBasic.github.io/reference/DemBas_balance_cohorte.md),
+  [`DemBas_tasas_lexis()`](https://DemographyBasic.github.io/reference/DemBas_tasas_lexis.md),
+  [`DemBas_tasa_especifica_lexis()`](https://DemographyBasic.github.io/reference/DemBas_tasa_especifica_lexis.md),
+  [`DemBas_tipo_observacion()`](https://DemographyBasic.github.io/reference/DemBas_tipo_observacion.md),
+  [`DemBas_tipo_cociente()`](https://DemographyBasic.github.io/reference/DemBas_tipo_cociente.md),
+  [`DemBas_edad_fecha()`](https://DemographyBasic.github.io/reference/DemBas_edad_fecha.md)
+  y
+  [`DemBas_variacion_grupo_65mas()`](https://DemographyBasic.github.io/reference/DemBas_variacion_grupo_65mas.md).
+- **Utilidades:**
+  [`DemBas_tasas_mortalidad_infantil()`](https://DemographyBasic.github.io/reference/DemBas_tasas_mortalidad_infantil.md),
+  [`DemBas_sobremortalidad()`](https://DemographyBasic.github.io/reference/DemBas_sobremortalidad.md),
+  [`DemBas_cruce_tasa()`](https://DemographyBasic.github.io/reference/DemBas_cruce_tasa.md),
+  [`DemBas_edad_mediana_grupos()`](https://DemographyBasic.github.io/reference/DemBas_edad_mediana_grupos.md),
+  [`DemBas_cociente_localizacion()`](https://DemographyBasic.github.io/reference/DemBas_cociente_localizacion.md),
+  [`DemBas_tipologia_ramas()`](https://DemographyBasic.github.io/reference/DemBas_tipologia_ramas.md),
+  [`DemBas_completar_celda_tba()`](https://DemographyBasic.github.io/reference/DemBas_completar_celda_tba.md)
+  y
+  [`DemBas_tablavida_completa_tramo()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_completa_tramo.md).
+
+### Cambios y correcciones
+
+- [`DemBas_v_generaciones()`](https://DemographyBasic.github.io/reference/DemBas_v_generaciones.md)
+  ahora empareja `Ano_ref` con cada elemento de `x` cuando se pasa un
+  vector de fechas (antes devolvía siempre la primera).
+- [`DemBas_dem_ISinteticoCoyuntural_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_ISinteticoCoyuntural_t.md)
+  admite `tasas_en = "por1000"` para evitar dividir manualmente la
+  salida de
+  [`DemBas_dem_TasaEspecifica_t()`](https://DemographyBasic.github.io/reference/DemBas_dem_TasaEspecifica_t.md).
+- [`f_tb_qx()`](https://DemographyBasic.github.io/reference/f_tb_qx.md),
+  [`f_tb_Lx()`](https://DemographyBasic.github.io/reference/f_tb_qx.md),
+  [`DemBas_tablavida_completa()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_completa.md)
+  y
+  [`DemBas_tablavida_completa_calculadora()`](https://DemographyBasic.github.io/reference/DemBas_tablavida_completa_calculadora.md)
+  admiten `ultima_abierta = FALSE` para no forzar `q_ult = 1` ni
+  `L_ult = l_ult / Mx_ult` en tramos no cerrados o series de edades
+  simples (por defecto TRUE, retrocompatible).
+- [`DemBas_estandarizacion()`](https://DemographyBasic.github.io/reference/DemBas_estandarizacion.md)
+  permite `tbm_tipo` (imponer la TBM conocida del modelo en el método
+  indirecto), `def_obs_total` (total de defunciones observadas sin
+  desagregar) y omite `tasa_tipo` en el método directo.
+- **Atención:**
+  [`DemBas_proyeccion_lineal()`](https://DemographyBasic.github.io/reference/DemBas_proyeccion_lineal.md)
+  reserva `"geometrico"` para `P0 (1+r)^t` e implementa `"exponencial"`
+  como `P0 e^{rt}`; añade `"logistico"` (con `K`, `t0`), admite totales
+  agregados sin columnas `edad`/`sexo` y horizontes fraccionarios. El
+  código que antes usaba `"exponencial"` para crecimiento geométrico
+  debe pasar a `"geometrico"`.
+
+### Tests
+
+- Seis nuevos ficheros de tests (`test-nupcialidad.R`,
+  `test-reproduccion.R`, `test-migracion-indicadores.R`,
+  `test-crecimiento.R`, `test-lexis-calculo.R` y
+  `test-utilidades-demograficas.R`) con valores de referencia de los
+  ejercicios de los apuntes. Suite: 584 aserciones, 0 fallos.
+
 ## DemographyBasic 0.1.18 (2026-12-29)
 
 ### Nuevas funciones

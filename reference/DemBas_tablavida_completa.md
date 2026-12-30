@@ -7,7 +7,13 @@ y coeficientes de Greville para Lx.
 ## Usage
 
 ``` r
-DemBas_tablavida_completa(Mx, l0 = 1e+05, redondeo = TRUE, muestraSx = TRUE)
+DemBas_tablavida_completa(
+  Mx,
+  l0 = 1e+05,
+  redondeo = TRUE,
+  muestraSx = TRUE,
+  ultima_abierta = TRUE
+)
 ```
 
 ## Arguments
@@ -29,6 +35,13 @@ DemBas_tablavida_completa(Mx, l0 = 1e+05, redondeo = TRUE, muestraSx = TRUE)
 - muestraSx:
 
   Valor lógico. Si TRUE, incluye la columna Sx en el resultado.
+
+- ultima_abierta:
+
+  Lógico. Por defecto TRUE (última edad abierta: \`q_ult = 1\`, \`L_ult
+  = l_ult / Mx_ult\`). Con FALSE se calcula la última fila como una edad
+  simple cerrada, útil para tramos de tabla o series de mortalidad por
+  edad simple.
 
 ## Value
 

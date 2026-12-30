@@ -9,7 +9,7 @@ a partir de las tasas de mortalidad centralizadas."><link rel="stylesheet" href=
 
     <a class="navbar-brand me-2" href="../index.html">DemographyBasic</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@ a partir de las tasas de mortalidad centralizadas.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">f_tb_qx</span><span class="op">(</span><span class="va">Mx</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">f_tb_qx</span><span class="op">(</span><span class="va">Mx</span>, ultima_abierta <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">f_tb_px</span><span class="op">(</span><span class="va">qx</span><span class="op">)</span></span>
 <span></span>
@@ -54,7 +54,7 @@ a partir de las tasas de mortalidad centralizadas.</p>
 <span></span>
 <span><span class="fu">f_tb_dx</span><span class="op">(</span><span class="va">lx</span>, <span class="va">qx</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">f_tb_Lx</span><span class="op">(</span><span class="va">lx</span>, <span class="va">dx</span>, <span class="va">Mx</span><span class="op">)</span></span>
+<span><span class="fu">f_tb_Lx</span><span class="op">(</span><span class="va">lx</span>, <span class="va">dx</span>, <span class="va">Mx</span>, ultima_abierta <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">f_tb_Tx</span><span class="op">(</span><span class="va">Lx</span><span class="op">)</span></span>
 <span></span>
@@ -69,6 +69,14 @@ a partir de las tasas de mortalidad centralizadas.</p>
 
 <dl><dt id="arg-mx">Mx<a class="anchor" aria-label="anchor" href="#arg-mx"></a></dt>
 <dd><p>Vector de tasas de mortalidad (para f_tb_Lx).</p></dd>
+
+
+<dt id="arg-ultima-abierta">ultima_abierta<a class="anchor" aria-label="anchor" href="#arg-ultima-abierta"></a></dt>
+<dd><p>Lógico (para `f_tb_qx()` y `f_tb_Lx()`). Si TRUE
+(por defecto, comportamiento clásico), la última edad se trata como
+intervalo abierto: `q_ult = 1` y `L_ult = l_ult / Mx_ult`. Si FALSE,
+`q_ult = 2*Mx_ult/(2+Mx_ult)` y `L_ult = l_ult - 0.5*dx_ult`, lo que
+permite trabajar con tramos no cerrados o series de edades simples.</p></dd>
 
 
 <dt id="arg-qx">qx<a class="anchor" aria-label="anchor" href="#arg-qx"></a></dt>

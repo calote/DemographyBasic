@@ -41,7 +41,7 @@ se aplican las tasas tipo a la
 
     <a class="navbar-brand me-2" href="../index.html">DemographyBasic</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,7 +94,9 @@ de sus estructuras de edad:</p><dl><dt>Directa (población tipo):</dt>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">DemBas_estandarizacion</span><span class="op">(</span></span>
 <span>  <span class="va">datos</span>,</span>
 <span>  metodo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"directa"</span>, <span class="st">"indirecta"</span><span class="op">)</span>,</span>
-<span>  por_mil <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  por_mil <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  tbm_tipo <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  def_obs_total <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -137,6 +139,19 @@ de sus estructuras de edad:</p><dl><dt>Directa (población tipo):</dt>
 <dd><p>Lógico: expresar las tasas del resultado en tantos por
 mil (1000) en vez de tanto por uno.</p></dd>
 
+
+<dt id="arg-tbm-tipo">tbm_tipo<a class="anchor" aria-label="anchor" href="#arg-tbm-tipo"></a></dt>
+<dd><p>Opcional: tasa bruta conocida de la población tipo, en
+tanto por uno (o multiplicada por `1000` si `por_mil = TRUE`). En el
+método indirecto permite imponer una TBM publicada (p. ej. 9,5 ‰ para
+EEUU 1960) en lugar de calcularla a partir de `tasa_tipo`.</p></dd>
+
+
+<dt id="arg-def-obs-total">def_obs_total<a class="anchor" aria-label="anchor" href="#arg-def-obs-total"></a></dt>
+<dd><p>Opcional: total de defunciones observadas en la
+población de estudio, cuando no se dispone de `def_estudio` por grupo
+de edad (método indirecto).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -178,6 +193,9 @@ mil (1000) en vez de tanto por uno.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_tipo</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_tipo_calculada</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_estudio</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 20.16</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -196,10 +214,10 @@ mil (1000) en vez de tanto por uno.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     0-39    50000     0.001       30000       0.0012          36</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2    40-64    30000     0.005       30000       0.0060         180</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 65 y mas    20000     0.040       40000       0.0450        1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   def_esperadas</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1            30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2           150</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3          1600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   def_esperadas def_observadas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            30             36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2           150            180</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3          1600           1800</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $defunciones_esperadas</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1780</span>
@@ -208,6 +226,9 @@ mil (1000) en vez de tanto por uno.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 11.32584</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_tipo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_tipo_calculada</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $tasa_bruta_estudio</span>
